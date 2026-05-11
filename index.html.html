@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wyo 10U LAX - Clash for Cup Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --navy:#0d2c54;
+  --navy-mid:#1a4a80;
+  --gold:#e8c847;
+  --gold-dark:#c0a020;
+  --green:#1a6b1a;
+  --green-light:#eaf4ea;
+  --red:#c82020;
+  --red-light:#faeaea;
+  --bg:#f2efea;
+  --card:#ffffff;
+  --border:#e0dbd3;
+  --text:#1a1a1a;
+  --muted:#7a7167;
+  --info-bg:#e8f0fb;
+  --info-text:#1a4fa8;
+  --warn-bg:#fff8e0;
+  --warn-text:#7a5000;
+}
+
+body {
+  font-family:'Barlow',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:40px;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background:var(--navy);
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  height:64px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 12px #00000030;
+}
+.site-header .logo {
+  width:42px;height:42px;border-radius:50%;
+  background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px;font-weight:800;color:var(--navy);
+  flex-shrink:0;
+}
+.site-header h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px;font-weight:700;color:#fff;
+  line-height:1.1;
+}
+.site-header h1 span{color:var(--gold);}
+.site-header p{font-size:11px;color:#a8bfd4;margin-top:1px;}
+.live-badge {
+  margin-left:auto;
+  display:flex;align-items:center;gap:6px;
+  background:#1e3d6a;
+  border:1px solid var(--gold);
+  border-radius:20px;
+  padding:5px 12px;
+  flex-shrink:0;
+}
+.live-dot {
+  width:8px;height:8px;border-radius:50%;
+  background:var(--gold);
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(0.85);}}
+.live-badge span{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.5px;}
+
+/* ── TABS ── */
+.tab-bar {
+  background:var(--navy);
+  display:flex;
+  overflow-x:auto;
+  border-top:1px solid #1a3d6a;
+  -webkit-overflow-scrolling:touch;
+}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-btn {
+  flex-shrink:0;
+  padding:10px 20px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px;font-weight:700;
+  color:#a8bfd4;
+  background:none;border:none;cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:color .2s, border-color .2s;
+  letter-spacing:.4px;
+  white-space:nowrap;
+  display:flex;align-items:center;gap:6px;
+  min-height:44px;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.tab-btn:hover{color:#fff;}
+.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-btn .tab-icon{font-size:14px;}
+
+/* ── CONTENT ── */
+.tab-panel{display:none;padding:18px 16px;max-width:960px;margin:0 auto;}
+.tab-panel.active{display:block;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:14px;}
+.card-head{background:var(--navy);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.card-head h2{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.5px;text-transform:uppercase;}
+.card-head .ch-icon{font-size:15px;}
+.card-body{padding:16px;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+
+/* ── STAT STRIP ── */
+.stat-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
+.stat-box{background:var(--card);border-radius:10px;padding:14px 10px;text-align:center;border:1px solid var(--border);}
+.stat-box .sv{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--navy);line-height:1;}
+.stat-box .sl{font-size:10px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px;}
+
+/* ── ALERT ── */
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:1.5;}
+.alert-warn{background:var(--warn-bg);border:1.5px solid var(--gold);}
+.alert-warn p{color:var(--warn-text);}
+.alert-info{background:var(--info-bg);border:1.5px solid #a8c8f0;}
+.alert-info p{color:var(--info-text);}
+.alert-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+
+/* ── SCHEDULE ── */
+.sched-row{display:flex;align-items:stretch;border-bottom:1px solid #f0ece4;padding:10px 0;gap:10px;}
+.sched-row:last-child{border-bottom:none;padding-bottom:0;}
+.sched-row:first-child{padding-top:0;}
+.sched-time{font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--navy);min-width:68px;line-height:1.1;}
+.sched-time .ampm{font-size:10px;font-weight:600;color:var(--muted);display:block;}
+.sched-bar{width:3px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+.sched-info{flex:1;}
+.sched-matchup{font-size:13px;font-weight:500;line-height:1.4;}
+.sched-matchup .wy{color:var(--navy);font-weight:700;}
+.sched-field{font-size:11px;color:var(--muted);margin-top:3px;}
+.sched-pill{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;align-self:center;flex-shrink:0;}
+.pill-pool{background:var(--info-bg);color:var(--info-text);}
+.pill-bracket{background:var(--warn-bg);color:var(--warn-text);}
+.pill-champ{background:var(--gold);color:var(--navy);}
+
+/* ── STANDINGS ── */
+.div-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin:10px 0 6px;}
+.div-label:first-child{margin-top:0;}
+.stg{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:4px;}
+.stg th{text-align:left;padding:5px 4px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);}
+.stg td{padding:7px 4px;border-bottom:1px solid #f0ece4;}
+.stg tr:last-child td{border-bottom:none;}
+.stg .tn{font-weight:500;}
+.stg .wy-r td{background:#eef3fa;}
+.stg .wy-r .tn{color:var(--navy);font-weight:700;}
+.stg .num{text-align:center;color:var(--muted);}
+.stg .rank{text-align:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:var(--navy);}
+
+/* ── RULES ── */
+.rule-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece4;align-items:flex-start;}
+.rule-item:last-child{border-bottom:none;padding-bottom:0;}
+.rule-item:first-child{padding-top:0;}
+.rdot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:5px;flex-shrink:0;}
+.rtext{font-size:12.5px;line-height:1.55;}
+.rtext strong{color:var(--navy);}
+
+/* ── VENUE ── */
+.venue-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0ece4;font-size:12.5px;}
+.venue-row:last-child{border-bottom:none;}
+.venue-row .vl{color:var(--muted);min-width:82px;font-size:10px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;padding-top:2px;flex-shrink:0;}
+.venue-row .vv{font-weight:500;line-height:1.4;}
+
+/* ── BRACKET (Playoff Tab) ── */
+.bracket-section{margin-bottom:20px;}
+.bracket-section h3{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+
+.game-card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:10px;transition:box-shadow .2s;}
+.game-card:hover{box-shadow:0 2px 12px #00000015;}
+.game-card.champ{border:2px solid var(--gold);}
+.game-card.wy-game{border-left:4px solid var(--navy);}
+
+.game-header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f8f6f1;border-bottom:1px solid var(--border);}
+.game-id{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:2px 8px;}
+.game-id.gold-id{background:var(--gold);color:var(--navy);}
+.game-meta{font-size:11px;color:var(--muted);}
+.game-status{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;}
+.status-upcoming{background:#f0ece4;color:var(--muted);}
+.status-live{background:#ffeaea;color:var(--red);animation:pulse 1.4s infinite;}
+.status-final{background:#eaf4ea;color:var(--green);}
+
+.game-body{padding:10px 12px;}
+.team-row{display:flex;align-items:center;gap:10px;padding:5px 0;}
+.team-row + .team-row{border-top:1px solid #f4f0eb;}
+.team-indicator{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.ti-wy{background:var(--navy);}
+.ti-other{background:#c0bab0;}
+.team-name-cell{flex:1;font-size:13px;font-weight:500;}
+.team-name-cell.wy-team{color:var(--navy);font-weight:700;}
+.team-name-cell.tbd{color:var(--muted);font-style:italic;}
+.score-cell{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--navy);min-width:32px;text-align:center;}
+.score-cell.winner{color:var(--green);}
+.score-cell.loser{color:var(--muted);}
+.score-cell.empty{color:#ccc;font-size:16px;}
+
+.score-input{width:48px;height:32px;text-align:center;border:1.5px solid var(--border);border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:var(--navy);background:#fff;outline:none;}
+.score-input:focus{border-color:var(--navy);}
+
+.update-btn{padding:5px 14px;background:var(--navy);color:#fff;border:none;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.3px;min-height:36px;-webkit-tap-highlight-color:transparent;}
+.update-btn:hover{background:var(--navy-mid);}
+.reset-btn{padding:5px 10px;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;cursor:pointer;min-height:36px;-webkit-tap-highlight-color:transparent;}
+.reset-btn:hover{background:#f0ece4;}
+
+.edit-row{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fafaf8;border-top:1px solid var(--border);}
+
+/* ── PATH ── */
+.path-note{font-size:12px;color:var(--muted);text-align:center;margin-top:4px;}
+
+/* ── MAP SVG ── */
+.map-wrap{border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+
+/* ── FOOD / AMENITY CHIPS ── */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.chip{font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:99px;color:var(--muted);background:#fafaf8;}
+
+/* ── COUNTDOWN ── */
+.countdown-strip{background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:16px;}
+.countdown-strip .cd-label{font-size:11px;color:#a8bfd4;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.cd-units{display:flex;justify-content:center;gap:16px;}
+.cd-unit{text-align:center;}
+.cd-unit .n{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--gold);line-height:1;}
+.cd-unit .u{font-size:10px;color:#a8bfd4;text-transform:uppercase;letter-spacing:.5px;}
+.cd-sep{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--gold);align-self:flex-start;padding-top:2px;}
+
+/* ── SUMMARY BANNER ── */
+.wy-banner{background:linear-gradient(135deg,var(--navy) 0%,#1a4a80 100%);border-radius:10px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;}
+.wy-banner .logo2{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--navy);flex-shrink:0;}
+.wy-banner h2{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:#fff;line-height:1.1;}
+.wy-banner p{font-size:12px;color:#a8bfd4;margin-top:3px;}
+.wy-banner .badges{margin-left:auto;display:flex;flex-direction:column;gap:5px;flex-shrink:0;}
+.badge{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;}
+.b-gold{background:var(--gold);color:var(--navy);}
+.b-outline{border:1.5px solid #a8bfd4;color:#a8bfd4;}
+
+/* ── FULL SCHEDULE TABLE ── */
+.full-sched{width:100%;border-collapse:collapse;font-size:12px;}
+.full-sched th{text-align:left;padding:6px 8px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);background:#fafaf8;}
+.full-sched td{padding:8px 8px;border-bottom:1px solid #f0ece4;vertical-align:top;}
+.full-sched tr:last-child td{border-bottom:none;}
+.full-sched .wy-game-row td{background:#eef3fa;}
+.full-sched .field-tag{font-size:10px;font-weight:600;color:var(--info-text);background:var(--info-bg);padding:2px 7px;border-radius:6px;display:inline-block;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .stat-strip{grid-template-columns:repeat(3,1fr);}
+  .wy-banner{flex-wrap:wrap;}
+  .wy-banner .badges{margin-left:0;flex-direction:row;flex-wrap:wrap;}
+  .cd-units{gap:8px;}
+  .cd-unit .n{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo">WY</div>
+  <div>
+    <h1>Wyomissing 10U <span>Lacrosse</span></h1>
+    <p>Clash for the Cup 2026 · Sat May 16 · Lancaster PA</p>
+  </div>
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    <span id="live-label">GAME DAY</span>
+  </div>
+</header>
+
+<!-- TAB BAR -->
+<nav class="tab-bar" role="tablist">
+  <button class="tab-btn active" onclick="showTab('home', this)" role="tab" aria-selected="true">
+    <span class="tab-icon">🏠</span> Home
+  </button>
+  <button class="tab-btn" onclick="showTab('schedule', this)" role="tab">
+    <span class="tab-icon">📅</span> Schedule
+  </button>
+  <button class="tab-btn" onclick="showTab('playoff', this)" role="tab">
+    <span class="tab-icon">🏆</span> Playoff Watch
+  </button>
+  <button class="tab-btn" onclick="showTab('standings', this)" role="tab">
+    <span class="tab-icon">📊</span> Standings
+  </button>
+  <button class="tab-btn" onclick="showTab('venue', this)" role="tab">
+    <span class="tab-icon">📍</span> Venue & Map
+  </button>
+  <button class="tab-btn" onclick="showTab('rules', this)" role="tab">
+    <span class="tab-icon">📋</span> Rules
+  </button>
+  <button class="tab-btn" onclick="showTab('weather', this); loadWeather();" role="tab">
+    <span class="tab-icon">⛅</span> Weather
+  </button>
+  <button class="tab-btn" onclick="showTab('wlc', this)" role="tab">
+    <span class="tab-icon">🟢</span> WLC Notes
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: HOME
+═══════════════════════════════════════════════ -->
+<div id="tab-home" class="tab-panel active">
+
+  <div class="wy-banner">
+    <div class="logo2">WY</div>
+    <div>
+      <h2>Wyomissing 10U Lacrosse</h2>
+      <p>Clash for the Cup · Duke Division · Manheim Township Athletic Complex</p>
+    </div>
+    <div class="badges">
+      <span class="badge b-gold">Duke Division</span>
+      <span class="badge b-outline">Saturday May 16</span>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div class="countdown-strip">
+    <div class="cd-label">Time until first whistle (8:50 AM)</div>
+    <div class="cd-units">
+      <div class="cd-unit"><div class="n" id="cd-d">—</div><div class="u">Days</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="n" id="cd-h">—</div><div class="u">Hours</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="n" id="cd-m">—</div><div class="u">Min</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="n" id="cd-s">—</div><div class="u">Sec</div></div>
+    </div>
+  </div>
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip">
+    <div class="stat-box"><div class="sv">8:50</div><div class="sl">First Whistle</div></div>
+    <div class="stat-box"><div class="sv">7v7</div><div class="sl">Format</div></div>
+    <div class="stat-box"><div class="sv">4+</div><div class="sl">Games Guaranteed</div></div>
+    <div class="stat-box"><div class="sv">5,6,7</div><div class="sl">Our Fields</div></div>
+    <div class="stat-box"><div class="sv">~2:40</div><div class="sl">Finals</div></div>
+  </div>
+
+  <!-- ALERT -->
+  <div class="alert alert-warn">
+    <span class="alert-icon">⚠️</span>
+    <p><strong>Waiver required for every player</strong> — no waiver, no play. Complete at: <a href="https://townshiplacrosse.com/2025-clash-for-the-cup-waiver/" style="color:var(--warn-text);font-weight:700;">townshiplacrosse.com/2025-clash-for-the-cup-waiver</a><br>
+    Track scores live on <strong>SportsEngine (SE Tourney) app</strong> · Follow <strong>@manheimtownshipyouthlax</strong> on Instagram · <a href="https://thisthatanddesigns.com/collections/clash-for-the-cup" style="color:var(--warn-text);font-weight:700;">Pre-order Clash T-shirt ↗</a></p>
+  </div>
+
+  <!-- WLC GAME DAY ESSENTIALS -->
+  <div class="card">
+    <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">🟢</span><h2>WLC Game Day Essentials</h2></div>
+    <div class="card-body" style="padding:12px 16px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+
+        <div style="background:#eaf4ea;border:1.5px solid #1a5c1a;border-radius:8px;padding:12px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#1a5c1a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">⏰ Arrival Times</div>
+          <div style="font-size:13px;line-height:1.9;color:#1a1a1a;">
+            <strong>Coaches</strong> — 7:00–7:30 AM<br>
+            <strong style="color:#c82020;">3/4 Players</strong> — 8:00 AM sharp<br>
+            <strong style="color:#c82020;">5/6 Players</strong> — 8:45 AM sharp
+          </div>
+        </div>
+
+        <div style="background:#fff8e0;border:1.5px solid var(--gold-dark);border-radius:8px;padding:12px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--gold-dark);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">📅 Plan Your Day</div>
+          <div style="font-size:13px;line-height:1.9;color:#1a1a1a;">
+            Expect <strong>1 bracket game</strong> after pool play — time TBD (1:50 or 2:40 PM).<br>
+            <strong>Plan to stay until at least 3:00–3:30 PM.</strong>
+          </div>
+        </div>
+
+        <div style="background:#eef3fa;border:1.5px solid #1a4fa8;border-radius:8px;padding:12px;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:#1a4fa8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">🅿️ Overflow Parking</div>
+          <div style="font-size:13px;line-height:1.6;color:#1a1a1a;">
+            <strong>Saturday only —</strong> extra parking at<br>
+            <strong>Mt. Calvary Lutheran Church</strong><br>
+            308 Petersburg Rd, Lititz PA<br>
+            <span style="color:#c82020;font-size:12px;font-weight:600;">Spots only — no grass parking</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY'S GAMES -->
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">⚡</span><h2>Wyomissing Game Day</h2></div>
+    <div class="card-body">
+      <div class="sched-row">
+        <div class="sched-time">8:50<span class="ampm">AM</span></div>
+        <div class="sched-bar"></div>
+        <div class="sched-info">
+          <div class="sched-matchup"><span class="wy">Wyomissing</span> vs Upper Merion Lacrosse Club</div>
+          <div class="sched-field">MTAC — Field #6</div>
+        </div>
+        <span class="sched-pill pill-pool">Pool Play</span>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">10:30<span class="ampm">AM</span></div>
+        <div class="sched-bar"></div>
+        <div class="sched-info">
+          <div class="sched-matchup">Cumberland Valley vs <span class="wy">Wyomissing</span></div>
+          <div class="sched-field">MTAC — Field #7</div>
+        </div>
+        <span class="sched-pill pill-pool">Pool Play</span>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">12:10<span class="ampm">PM</span></div>
+        <div class="sched-bar"></div>
+        <div class="sched-info">
+          <div class="sched-matchup">Shamrocks Lacrosse vs <span class="wy">Wyomissing</span></div>
+          <div class="sched-field">MTAC — Field #5</div>
+        </div>
+        <span class="sched-pill pill-pool">Pool Play</span>
+      </div>
+      <div class="sched-row">
+        <div class="sched-time">1:50–<br>2:40<span class="ampm">PM</span></div>
+        <div class="sched-bar"></div>
+        <div class="sched-info">
+          <div class="sched-matchup">Bracket game — position based on pool finish</div>
+          <div class="sched-field">Field TBD · See Playoff Watch tab</div>
+        </div>
+        <span class="sched-pill pill-bracket">Bracket</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK PATH -->
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">🥅</span><h2>Path to Championship</h2></div>
+      <div class="card-body">
+        <div style="font-size:12.5px;line-height:1.8;color:#1a1a1a;">
+          Win pool play → <strong style="color:var(--navy)">Duke 1st Place</strong><br>
+          Bracket: Field #5 at 2:40 PM<br>
+          vs Notre Dame Division winner<br>
+          <br>
+          <strong style="color:var(--gold-dark);">🏆 Bartges Cup + Medals</strong> awarded to champions
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">🍔</span><h2>On-Site Today</h2></div>
+      <div class="card-body">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;">Food Trucks</div>
+        <div class="chip-row" style="margin-bottom:10px;">
+          <span class="chip">🍳 The Fry Shack</span>
+          <span class="chip">🌮 Taco RV</span>
+          <span class="chip">🥗 The Oasis</span>
+          <span class="chip">🥨 Pretzel Revolution</span>
+          <span class="chip">🍦 Kona Ice</span>
+          <span class="chip">☕ Traveling Tom's Coffee</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;">Vendors</div>
+        <div class="chip-row" style="margin-bottom:10px;">
+          <span class="chip">👕 This &amp; That Designs</span>
+          <span class="chip">🥍 Lax So Hard</span>
+          <span class="chip">⚽ Soccer Post</span>
+          <span class="chip">📸 Card My Yard</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;">Amenities</div>
+        <div class="chip-row">
+          <span class="chip">🚻 Restrooms</span>
+          <span class="chip">⛺ Team Tents OK</span>
+          <span class="chip">🛝 Playground</span>
+          <span class="chip">✚ Athletic Trainer</span>
+          <span class="chip">🚫 No Pets</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: SCHEDULE
+═══════════════════════════════════════════════ -->
+<div id="tab-schedule" class="tab-panel">
+
+  <div class="alert alert-info">
+    <span class="alert-icon">ℹ️</span>
+    <p>All Wyomissing games highlighted in blue. Fields 5, 6, and 7 are the 10U short-sided fields.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">📅</span><h2>Full 10U Schedule — Saturday May 16</h2></div>
+    <div class="card-body" style="padding:0;">
+      <table class="full-sched">
+        <thead><tr>
+          <th>Time</th><th>Field</th><th>Home</th><th>Away</th><th>Type</th>
+        </tr></thead>
+        <tbody>
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Round 1 — 8:50 AM</td></tr>
+          <tr><td>8:50 AM</td><td><span class="field-tag">#5</span></td><td>Black Knights 10U</td><td>Shamrocks Lacrosse</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr class="wy-game-row"><td>8:50 AM</td><td><span class="field-tag">#6</span></td><td><strong>⭐ Wyomissing</strong></td><td>Upper Merion LC</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>8:50 AM</td><td><span class="field-tag">#7</span></td><td>Cedar Crest Youth Lax</td><td>Cumberland Valley</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Round 2 — 9:40 AM (Notre Dame Division)</td></tr>
+          <tr><td>9:40 AM</td><td><span class="field-tag">#5</span></td><td>Twin Valley 10u</td><td>Wilson 10u Red</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>9:40 AM</td><td><span class="field-tag">#6</span></td><td>Manheim Township</td><td>Warwick</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>9:40 AM</td><td><span class="field-tag">#7</span></td><td>Palmyra 10U</td><td>PMYBLC</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Round 2 — 10:30 AM (Duke Division)</td></tr>
+          <tr><td>10:30 AM</td><td><span class="field-tag">#5</span></td><td>Upper Merion LC</td><td>Black Knights 10U</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>10:30 AM</td><td><span class="field-tag">#6</span></td><td>Cedar Crest Youth Lax</td><td>Shamrocks Lacrosse</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr class="wy-game-row"><td>10:30 AM</td><td><span class="field-tag">#7</span></td><td>Cumberland Valley</td><td><strong>⭐ Wyomissing</strong></td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Round 3 — 11:20 AM (Notre Dame Division)</td></tr>
+          <tr><td>11:20 AM</td><td><span class="field-tag">#5</span></td><td>Palmyra 10U</td><td>Manheim Township</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>11:20 AM</td><td><span class="field-tag">#6</span></td><td>Warwick</td><td>Twin Valley 10u</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>11:20 AM</td><td><span class="field-tag">#7</span></td><td>PMYBLC</td><td>Wilson 10u Red</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Round 3 — 12:10 PM (Duke Division)</td></tr>
+          <tr class="wy-game-row"><td>12:10 PM</td><td><span class="field-tag">#5</span></td><td>Shamrocks Lacrosse</td><td><strong>⭐ Wyomissing</strong></td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>12:10 PM</td><td><span class="field-tag">#6</span></td><td>Twin Valley 10u</td><td>Palmyra 10U</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>12:10 PM</td><td><span class="field-tag">#7</span></td><td>Upper Merion LC</td><td>Cumberland Valley</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+          <tr><td>1:00 PM</td><td><span class="field-tag">#5</span></td><td>PMYBLC</td><td>Manheim Township</td><td><span class="sched-pill pill-pool">Pool</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Bracket Round — 1:50 PM (Placement Games)</td></tr>
+          <tr><td>1:50 PM</td><td><span class="field-tag">#5</span></td><td>Duke 4th Place</td><td>Notre Dame 4th</td><td><span class="sched-pill pill-bracket">Bracket</span></td></tr>
+          <tr><td>1:50 PM</td><td><span class="field-tag">#6</span></td><td>Duke 5th Place</td><td>Notre Dame 5th</td><td><span class="sched-pill pill-bracket">Bracket</span></td></tr>
+          <tr><td>1:50 PM</td><td><span class="field-tag">#7</span></td><td>Duke 6th Place</td><td>Notre Dame 6th</td><td><span class="sched-pill pill-bracket">Bracket</span></td></tr>
+
+          <tr><td colspan="5" style="background:#f8f6f1;padding:6px 8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Championship Round — 2:40 PM</td></tr>
+          <tr style="background:#fffbea;"><td>2:40 PM</td><td><span class="field-tag">#5</span></td><td>🏆 Duke 1st Place</td><td>Notre Dame 1st</td><td><span class="sched-pill pill-champ">CHAMP</span></td></tr>
+          <tr><td>2:40 PM</td><td><span class="field-tag">#6</span></td><td>Duke 2nd Place</td><td>Notre Dame 2nd</td><td><span class="sched-pill pill-bracket">Bracket</span></td></tr>
+          <tr><td>2:40 PM</td><td><span class="field-tag">#7</span></td><td>Duke 3rd Place</td><td>Notre Dame 3rd</td><td><span class="sched-pill pill-bracket">Bracket</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: PLAYOFF WATCH
+═══════════════════════════════════════════════ -->
+<div id="tab-playoff" class="tab-panel">
+
+  <div class="alert alert-warn">
+    <span class="alert-icon">✏️</span>
+    <p><strong>Live Score Entry</strong> — Coaches/parents can enter scores in real time. Tap a game to update the score. Winner auto-highlights in green.</p>
+  </div>
+
+  <!-- POOL PLAY SCORES -->
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">⚡</span><h2>Pool Play — Wyomissing Games</h2></div>
+    <div class="card-body" style="padding:12px;">
+
+      <!-- GAME 1 -->
+      <div class="game-card wy-game" id="gc-1" style="margin-bottom:10px;">
+        <div class="game-header">
+          <span class="game-id">Game 1</span>
+          <span class="game-meta">8:50 AM · Field #6 · Pool Play</span>
+          <span class="game-status status-upcoming" id="gs-1">Upcoming</span>
+        </div>
+        <div class="game-body">
+          <div class="team-row">
+            <div class="team-indicator ti-wy"></div>
+            <div class="team-name-cell wy-team">⭐ Wyomissing</div>
+            <div class="score-cell empty" id="score-1a">—</div>
+          </div>
+          <div class="team-row">
+            <div class="team-indicator ti-other"></div>
+            <div class="team-name-cell">Upper Merion Lacrosse Club</div>
+            <div class="score-cell empty" id="score-1b">—</div>
+          </div>
+        </div>
+        <div class="edit-row">
+          <input class="score-input" id="in-1a" type="number" min="0" max="99" inputmode="numeric" placeholder="WY">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+          <input class="score-input" id="in-1b" type="number" min="0" max="99" inputmode="numeric" placeholder="UM">
+          <button class="update-btn" onclick="updateGame(1)">Update</button>
+          <button class="reset-btn" onclick="resetGame(1)">Reset</button>
+        </div>
+      </div>
+
+      <!-- GAME 2 -->
+      <div class="game-card wy-game" id="gc-2" style="margin-bottom:10px;">
+        <div class="game-header">
+          <span class="game-id">Game 2</span>
+          <span class="game-meta">10:30 AM · Field #7 · Pool Play</span>
+          <span class="game-status status-upcoming" id="gs-2">Upcoming</span>
+        </div>
+        <div class="game-body">
+          <div class="team-row">
+            <div class="team-indicator ti-other"></div>
+            <div class="team-name-cell">Cumberland Valley</div>
+            <div class="score-cell empty" id="score-2a">—</div>
+          </div>
+          <div class="team-row">
+            <div class="team-indicator ti-wy"></div>
+            <div class="team-name-cell wy-team">⭐ Wyomissing</div>
+            <div class="score-cell empty" id="score-2b">—</div>
+          </div>
+        </div>
+        <div class="edit-row">
+          <input class="score-input" id="in-2a" type="number" min="0" max="99" inputmode="numeric" placeholder="CV">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+          <input class="score-input" id="in-2b" type="number" min="0" max="99" inputmode="numeric" placeholder="WY">
+          <button class="update-btn" onclick="updateGame(2)">Update</button>
+          <button class="reset-btn" onclick="resetGame(2)">Reset</button>
+        </div>
+      </div>
+
+      <!-- GAME 3 -->
+      <div class="game-card wy-game" id="gc-3">
+        <div class="game-header">
+          <span class="game-id">Game 3</span>
+          <span class="game-meta">12:10 PM · Field #5 · Pool Play</span>
+          <span class="game-status status-upcoming" id="gs-3">Upcoming</span>
+        </div>
+        <div class="game-body">
+          <div class="team-row">
+            <div class="team-indicator ti-other"></div>
+            <div class="team-name-cell">Shamrocks Lacrosse</div>
+            <div class="score-cell empty" id="score-3a">—</div>
+          </div>
+          <div class="team-row">
+            <div class="team-indicator ti-wy"></div>
+            <div class="team-name-cell wy-team">⭐ Wyomissing</div>
+            <div class="score-cell empty" id="score-3b">—</div>
+          </div>
+        </div>
+        <div class="edit-row">
+          <input class="score-input" id="in-3a" type="number" min="0" max="99" inputmode="numeric" placeholder="SL">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+          <input class="score-input" id="in-3b" type="number" min="0" max="99" inputmode="numeric" placeholder="WY">
+          <button class="update-btn" onclick="updateGame(3)">Update</button>
+          <button class="reset-btn" onclick="resetGame(3)">Reset</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WY RECORD SUMMARY -->
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">📈</span><h2>Wyomissing Pool Record</h2></div>
+    <div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
+        <div class="stat-box"><div class="sv" id="rec-w" style="color:var(--green);">0</div><div class="sl">Wins</div></div>
+        <div class="stat-box"><div class="sv" id="rec-l" style="color:var(--red);">0</div><div class="sl">Losses</div></div>
+        <div class="stat-box"><div class="sv" id="rec-gf">0</div><div class="sl">Goals For</div></div>
+        <div class="stat-box"><div class="sv" id="rec-ga">0</div><div class="sl">Goals Against</div></div>
+      </div>
+      <div id="rec-projection" style="margin-top:12px;font-size:13px;color:var(--muted);text-align:center;padding:10px;background:#fafaf8;border-radius:8px;border:1px solid var(--border);">
+        Enter game scores above to see bracket projection
+      </div>
+    </div>
+  </div>
+
+  <!-- BRACKET SECTION -->
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">🥅</span><h2>Bracket Round — Track All Games</h2></div>
+    <div class="card-body" style="padding:12px;">
+
+      <div class="bracket-section">
+        <h3>1:50 PM — Placement Games</h3>
+
+        <div class="game-card" id="gc-b4">
+          <div class="game-header">
+            <span class="game-id">B4</span>
+            <span class="game-meta">1:50 PM · Field #5</span>
+            <span class="game-status status-upcoming" id="gs-b4">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b4a">Duke 4th Place</div>
+              <div class="score-cell empty" id="score-b4a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b4b">Notre Dame 4th Place</div>
+              <div class="score-cell empty" id="score-b4b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b4a" type="number" min="0" max="99" inputmode="numeric" placeholder="D4">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b4b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND4">
+            <button class="update-btn" onclick="updateBracketGame('b4')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b4')">Reset</button>
+          </div>
+        </div>
+
+        <div class="game-card" id="gc-b5">
+          <div class="game-header">
+            <span class="game-id">B5</span>
+            <span class="game-meta">1:50 PM · Field #6</span>
+            <span class="game-status status-upcoming" id="gs-b5">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b5a">Duke 5th Place</div>
+              <div class="score-cell empty" id="score-b5a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b5b">Notre Dame 5th Place</div>
+              <div class="score-cell empty" id="score-b5b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b5a" type="number" min="0" max="99" inputmode="numeric" placeholder="D5">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b5b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND5">
+            <button class="update-btn" onclick="updateBracketGame('b5')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b5')">Reset</button>
+          </div>
+        </div>
+
+        <div class="game-card" id="gc-b6">
+          <div class="game-header">
+            <span class="game-id">B6</span>
+            <span class="game-meta">1:50 PM · Field #7</span>
+            <span class="game-status status-upcoming" id="gs-b6">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b6a">Duke 6th Place</div>
+              <div class="score-cell empty" id="score-b6a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b6b">Notre Dame 6th Place</div>
+              <div class="score-cell empty" id="score-b6b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b6a" type="number" min="0" max="99" inputmode="numeric" placeholder="D6">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b6b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND6">
+            <button class="update-btn" onclick="updateBracketGame('b6')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b6')">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bracket-section">
+        <h3>2:40 PM — Championship Round</h3>
+
+        <div class="game-card champ" id="gc-b2">
+          <div class="game-header">
+            <span class="game-id gold-id">B2 — CHAMPIONSHIP</span>
+            <span class="game-meta">2:40 PM · Field #5</span>
+            <span class="game-status status-upcoming" id="gs-b2">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator" style="background:var(--gold);"></div>
+              <div class="team-name-cell tbd" id="bn-b2a">🏆 Duke 1st Place</div>
+              <div class="score-cell empty" id="score-b2a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b2b">Notre Dame 1st Place</div>
+              <div class="score-cell empty" id="score-b2b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b2a" type="number" min="0" max="99" inputmode="numeric" placeholder="D1">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b2b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND1">
+            <button class="update-btn" onclick="updateBracketGame('b2')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b2')">Reset</button>
+          </div>
+        </div>
+
+        <div class="game-card" id="gc-b1">
+          <div class="game-header">
+            <span class="game-id">B1</span>
+            <span class="game-meta">2:40 PM · Field #6 · 3rd Place</span>
+            <span class="game-status status-upcoming" id="gs-b1">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b1a">Duke 2nd Place</div>
+              <div class="score-cell empty" id="score-b1a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b1b">Notre Dame 2nd Place</div>
+              <div class="score-cell empty" id="score-b1b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b1a" type="number" min="0" max="99" inputmode="numeric" placeholder="D2">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b1b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND2">
+            <button class="update-btn" onclick="updateBracketGame('b1')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b1')">Reset</button>
+          </div>
+        </div>
+
+        <div class="game-card" id="gc-b3">
+          <div class="game-header">
+            <span class="game-id">B3</span>
+            <span class="game-meta">2:40 PM · Field #7 · 5th Place</span>
+            <span class="game-status status-upcoming" id="gs-b3">Upcoming</span>
+          </div>
+          <div class="game-body">
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b3a">Duke 3rd Place</div>
+              <div class="score-cell empty" id="score-b3a">—</div>
+            </div>
+            <div class="team-row">
+              <div class="team-indicator ti-other"></div>
+              <div class="team-name-cell tbd" id="bn-b3b">Notre Dame 3rd Place</div>
+              <div class="score-cell empty" id="score-b3b">—</div>
+            </div>
+          </div>
+          <div class="edit-row">
+            <input class="score-input" id="in-b3a" type="number" min="0" max="99" inputmode="numeric" placeholder="D3">
+            <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--muted);">—</span>
+            <input class="score-input" id="in-b3b" type="number" min="0" max="99" inputmode="numeric" placeholder="ND3">
+            <button class="update-btn" onclick="updateBracketGame('b3')">Update</button>
+            <button class="reset-btn" onclick="resetBracketGame('b3')">Reset</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: STANDINGS
+═══════════════════════════════════════════════ -->
+<div id="tab-standings" class="tab-panel">
+
+  <div class="alert alert-info">
+    <span class="alert-icon">ℹ️</span>
+    <p>Pre-tournament standings. Update scores in the <strong>Playoff Watch</strong> tab — Wyomissing's record auto-updates here. GD = Goal Differential · GA = Goals Against · GS = Goals Scored</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">📊</span><h2>Duke Division</h2></div>
+      <div class="card-body">
+        <table class="stg">
+          <thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>T</th><th>GD</th><th>GA</th><th>GS</th></tr></thead>
+          <tbody id="duke-standings">
+            <tr class="wy-r"><td class="rank">1</td><td class="tn">⭐ Wyomissing</td><td class="num" id="st-w">0</td><td class="num" id="st-l">0</td><td class="num">0</td><td class="num" id="st-gd">0</td><td class="num" id="st-ga">0</td><td class="num" id="st-gs">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Cumberland Valley</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Shamrocks Lacrosse</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Cedar Crest Youth Lax</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Black Knights 10U</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Upper Merion LC</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">📊</span><h2>Notre Dame Division</h2></div>
+      <div class="card-body">
+        <table class="stg">
+          <thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>T</th><th>GD</th><th>GA</th><th>GS</th></tr></thead>
+          <tbody>
+            <tr><td class="rank">—</td><td class="tn">Warwick</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Wilson 10u Red</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Twin Valley 10u</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">PMYBLC</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Palmyra 10U</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><td class="rank">—</td><td class="tn">Manheim Township</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: VENUE & MAP
+═══════════════════════════════════════════════ -->
+<div id="tab-venue" class="tab-panel">
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">📍</span><h2>Venue Details</h2></div>
+      <div class="card-body">
+        <div class="venue-row"><span class="vl">Address</span><span class="vv"><a href="https://maps.apple.com/?q=2883+Weaver+Road+Lancaster+PA" style="color:var(--info-text);">2883 Weaver Rd, Lancaster PA 17601</a></span></div>
+        <div class="venue-row"><span class="vl">Our Fields</span><span class="vv"><strong>Fields #5, #6, and #7</strong> (short-sided 10U fields)</span></div>
+        <div class="venue-row"><span class="vl">Camp Setup</span><span class="vv"><strong>Between Fields 2 and 7</strong> — team tents on grass only</span></div>
+        <div class="venue-row"><span class="vl">Restrooms</span><span class="vv">Main building next to concessions + portable toilets on site</span></div>
+        <div class="venue-row"><span class="vl">Concessions</span><span class="vv">Water, Gatorade, soda, chips, candy at main building</span></div>
+        <div class="venue-row"><span class="vl">First Aid</span><span class="vv">Athletic trainers at 2 locations — game-day injuries only</span></div>
+        <div class="venue-row"><span class="vl">Playground</span><span class="vv">On site for younger siblings</span></div>
+        <div class="venue-row"><span class="vl">Vendors</span><span class="vv">This &amp; That Designs (shirts on site) · Lax So Hard · Soccer Post · Card My Yard photo op</span></div>
+        <div class="venue-row"><span class="vl">Pets</span><span class="vv" style="color:var(--red);font-weight:600;">No pets on premises</span></div>
+        <div class="venue-row"><span class="vl">Trash</span><span class="vv">Clean up your area before leaving — trash bags provided at concessions</span></div>
+        <div class="venue-row"><span class="vl">Inclement Wx</span><span class="vv">If heavy rain, township parks &amp; rec may cancel grass games. Games may be shortened or locations changed. Watch for communications from WLC/MTBYLA.</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">🅿️</span><h2>Parking</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Carpool strongly encouraged</strong> — parking is always tight at these fields</div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--green);"></div><div class="rtext"><strong>SATURDAY ONLY — Additional parking at Mt. Calvary Lutheran Church</strong><br><a href="https://maps.apple.com/?q=308+Petersburg+Rd+Lititz+PA+17543" style="color:var(--info-text);">308 Petersburg Rd, Lititz PA 17543</a><br>Parking spots ONLY — no grass parking at church</div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--red);"></div><div class="rtext">No parking on <strong>Weaver Road</strong> or <strong>Ludwell Drive</strong></div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--red);"></div><div class="rtext">No parking on or adjacent to <strong>walking paths</strong></div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--red);"></div><div class="rtext">No parking in <strong>"No Mow" areas</strong></div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--red);"></div><div class="rtext">No parking on <strong>grass</strong> except designated overflow zones (at MTAC)</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Park in designated spots/grass only — see field map below</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">🗺️</span><h2>Field Map — MTAC (Fields 5, 6, 7 highlighted = 10U)</h2></div>
+    <div class="card-body" style="padding:12px;">
+
+      <!-- LEGEND -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#1a5c1a;border:2px solid #e8c847;border-radius:2px;"></div>10U Fields (5,6,7)</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#2d7a2d;opacity:.6;border-radius:2px;"></div>Other Fields</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#1a4fa8;border-radius:2px;"></div>Concessions/HQ</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#c0397a;border-radius:2px;"></div>Restrooms</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#7a3db8;border-radius:2px;"></div>Playground</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#e03030;border-radius:50%;"></div>Athletic Trainer</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#e8c847;border-radius:2px;"></div>Vendors</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;"><div style="width:12px;height:12px;background:#c05000;border-radius:2px;"></div>Food Trucks</div>
+      </div>
+
+      <div class="map-wrap">
+        <svg viewBox="0 0 820 490" style="width:100%;" xmlns="http://www.w3.org/2000/svg">
+          <rect width="820" height="490" fill="#c8dba8"/>
+          <!-- Roads -->
+          <rect x="0" y="450" width="820" height="40" fill="#909090"/>
+          <text x="410" y="468" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="11" font-weight="700" fill="#fff" letter-spacing="1">WEAVER ROAD — NO PARKING</text>
+          <rect x="0" y="0" width="36" height="490" fill="#909090"/>
+          <text x="18" y="245" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="700" fill="#fff" transform="rotate(-90,18,245)" letter-spacing="0.5">LUDWELL DRIVE — NO PARKING</text>
+          <!-- Main Parking -->
+          <rect x="44" y="80" width="160" height="220" fill="#c0bab0" rx="4" stroke="#a0a0a0" stroke-width="1"/>
+          <text x="124" y="178" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#4a4540">MAIN PARKING</text>
+          <line x1="60" y1="100" x2="60" y2="292" stroke="#a0a0a0" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="90" y1="100" x2="90" y2="292" stroke="#a0a0a0" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="120" y1="100" x2="120" y2="292" stroke="#a0a0a0" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="150" y1="100" x2="150" y2="292" stroke="#a0a0a0" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <line x1="180" y1="100" x2="180" y2="292" stroke="#a0a0a0" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <!-- Overflow Parking -->
+          <rect x="44" y="20" width="160" height="54" fill="#b0c890" rx="4" stroke="#6a8a40" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="124" y="41" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="700" fill="#3a5a20">OVERFLOW GRASS PARKING</text>
+          <text x="124" y="55" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#3a5a20">(weather dependent)</text>
+          <!-- Path -->
+          <rect x="210" y="80" width="12" height="300" fill="#e8e4dc" rx="2"/>
+          <!-- Vendors -->
+          <rect x="225" y="100" width="22" height="145" fill="#e8c847" rx="3" stroke="#c0a000" stroke-width="1"/>
+          <text x="236" y="180" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#5a4000" transform="rotate(-90,236,180)">VENDORS</text>
+          <!-- Food Trucks -->
+          <rect x="248" y="20" width="110" height="28" fill="#c05000" rx="4"/>
+          <text x="303" y="37" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="11" font-weight="700" fill="#fff">🍔 FOOD TRUCKS</text>
+          <!-- Concessions -->
+          <rect x="248" y="252" width="66" height="22" fill="#1a4fa8" rx="3"/>
+          <text x="281" y="265" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#fff">CONCESSIONS/HQ</text>
+          <!-- Restroom upper -->
+          <rect x="448" y="252" width="24" height="22" fill="#c0397a" rx="3"/>
+          <text x="460" y="266" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#fff">WC</text>
+          <!-- Restroom lower -->
+          <rect x="645" y="252" width="24" height="22" fill="#c0397a" rx="3"/>
+          <text x="657" y="266" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#fff">WC</text>
+          <!-- Playground -->
+          <rect x="248" y="305" width="42" height="42" fill="#7a3db8" rx="4" stroke="#5a2a90" stroke-width="1"/>
+          <text x="269" y="322" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="#fff">PLAY</text>
+          <text x="269" y="334" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="#fff">GRND</text>
+          <!-- Team Tents -->
+          <rect x="252" y="276" width="378" height="22" fill="#e8e4dccc" rx="3" stroke="#c0bab0" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="441" y="290" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="700" fill="#5a5550" letter-spacing="1">⛺ TEAM TENTS</text>
+          <!-- Field 1 -->
+          <rect x="300" y="30" width="148" height="210" fill="#2d7a2d66" rx="6" stroke="#1a5c1a" stroke-width="2"/>
+          <text x="374" y="128" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="700" fill="#1a5c1a" opacity=".8">FIELD 1</text>
+          <text x="374" y="148" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" fill="#1a5c1a" opacity=".8">12U / 14U</text>
+          <!-- P&C zone -->
+          <rect x="452" y="30" width="38" height="210" fill="#e0303022" rx="4" stroke="#e03030" stroke-width="1.5"/>
+          <text x="471" y="140" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="7.5" font-weight="700" fill="#c02020" transform="rotate(-90,471,140)">PLAYERS &amp; COACHES ONLY</text>
+          <!-- Field 2 -->
+          <rect x="494" y="30" width="152" height="210" fill="#2d7a2d66" rx="6" stroke="#1a5c1a" stroke-width="2"/>
+          <text x="570" y="128" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="700" fill="#1a5c1a" opacity=".8">FIELD 2</text>
+          <text x="570" y="148" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" fill="#1a5c1a" opacity=".8">12U / 14U</text>
+          <!-- Athletic trainer upper -->
+          <circle cx="471" cy="244" r="11" fill="#e03030" stroke="#fff" stroke-width="1.5"/>
+          <text x="471" y="249" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#fff">✚</text>
+          <!-- Field 3 -->
+          <rect x="300" y="305" width="120" height="132" fill="#2d7a2d66" rx="6" stroke="#1a5c1a" stroke-width="2"/>
+          <text x="360" y="368" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="16" font-weight="700" fill="#1a5c1a" opacity=".8">FIELD 3</text>
+          <text x="360" y="386" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#1a5c1a" opacity=".8">8U</text>
+          <!-- P&C lower -->
+          <rect x="424" y="305" width="30" height="132" fill="#e0303022" rx="4" stroke="#e03030" stroke-width="1.5"/>
+          <text x="439" y="375" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="7" font-weight="700" fill="#c02020" transform="rotate(-90,439,375)">PLAYERS &amp; COACHES ONLY</text>
+          <!-- Field 4 -->
+          <rect x="458" y="305" width="78" height="56" fill="#2d7a2d66" rx="5" stroke="#1a5c1a" stroke-width="1.5"/>
+          <text x="497" y="337" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="14" font-weight="700" fill="#1a5c1a" opacity=".8">FIELD 4</text>
+          <!-- ★ FIELD 5 (10U) -->
+          <rect x="458" y="364" width="78" height="70" fill="#1a5c1a" rx="5" stroke="#e8c847" stroke-width="3"/>
+          <text x="497" y="390" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#fff">FIELD</text>
+          <text x="497" y="410" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="22" font-weight="800" fill="#e8c847">5</text>
+          <text x="497" y="425" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="#a8e090">★ 10U</text>
+          <!-- ★ FIELD 6 (10U) -->
+          <rect x="540" y="305" width="90" height="129" fill="#1a5c1a" rx="5" stroke="#e8c847" stroke-width="3"/>
+          <text x="585" y="357" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#fff">FIELD</text>
+          <text x="585" y="381" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="26" font-weight="800" fill="#e8c847">6</text>
+          <text x="585" y="400" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="#a8e090">★ 10U</text>
+          <!-- ★ FIELD 7 (10U) -->
+          <rect x="636" y="305" width="102" height="129" fill="#1a5c1a" rx="5" stroke="#e8c847" stroke-width="3"/>
+          <text x="687" y="357" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#fff">FIELD</text>
+          <text x="687" y="381" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="26" font-weight="800" fill="#e8c847">7</text>
+          <text x="687" y="400" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="8" font-weight="700" fill="#a8e090">★ 10U</text>
+          <!-- Athletic trainer lower -->
+          <circle cx="636" cy="290" r="11" fill="#e03030" stroke="#fff" stroke-width="1.5"/>
+          <text x="636" y="295" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="13" font-weight="700" fill="#fff">✚</text>
+          <!-- Baseball off limits -->
+          <rect x="636" y="440" width="102" height="24" fill="#e0303033" rx="4" stroke="#e03030" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="687" y="455" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#c02020">BASEBALL — OFF LIMITS</text>
+          <!-- No parking bottom -->
+          <rect x="300" y="415" width="76" height="22" fill="#f5d020" rx="3" stroke="#c0a000" stroke-width="1"/>
+          <text x="338" y="429" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#5a4000">⚠ NO PARKING</text>
+          <rect x="382" y="415" width="76" height="22" fill="#f5d020" rx="3" stroke="#c0a000" stroke-width="1"/>
+          <text x="420" y="429" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#5a4000">⚠ NO PARKING</text>
+          <!-- Address -->
+          <rect x="648" y="18" width="162" height="46" fill="#0d2c54ee" rx="6"/>
+          <text x="729" y="34" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="700" fill="#a8bfd4">MANHEIM TOWNSHIP ATHLETIC COMPLEX</text>
+          <text x="729" y="51" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="11" font-weight="700" fill="#e8c847">2883 WEAVER RD · LANCASTER PA</text>
+          <!-- No parking grass note -->
+          <rect x="648" y="70" width="162" height="46" fill="#e0303033" rx="5" stroke="#e03030" stroke-width="1.5"/>
+          <text x="729" y="87" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" font-weight="700" fill="#c02020">NO PARKING ON GRASS</text>
+          <text x="729" y="100" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#c02020">except 3 designated areas</text>
+          <!-- No parking path note -->
+          <text x="300" y="18" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="#c02020">⚠ NO PARKING ON / ADJACENT TO PATH</text>
+        </svg>
+      </div>
+
+      <!-- PARKING + KEY LOCATIONS NOTES -->
+      <div style="margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div style="background:#fff7e0; border:1px solid #e8c847; border-radius:7px; padding:10px 12px;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; color:#7a5000; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">🅿️ Parking Rules</div>
+          <div style="font-size:12px; color:#5a4800; line-height:1.8;">
+            • No parking on Weaver Rd or Ludwell Drive<br>
+            • No parking on/adjacent to walking paths or No Mow areas<br>
+            • No grass parking at MTAC (except designated overflow)<br>
+            • <strong>SAT ONLY — Extra parking: Mt. Calvary Lutheran Church</strong><br>
+            &nbsp;&nbsp;308 Petersburg Rd, Lititz PA 17543 · Parking spots ONLY<br>
+            • <strong>Carpool strongly encouraged</strong>
+          </div>
+        </div>
+        <div style="background:#eef3fa; border:1px solid #a8c8f0; border-radius:7px; padding:10px 12px;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; color:#0d2c54; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">📍 Key Locations</div>
+          <div style="font-size:12px; color:#1a3a5a; line-height:1.8;">
+            • <strong>Concessions/HQ</strong> — main building, center of complex<br>
+            • <strong>Restrooms</strong> — main building + portable toilets<br>
+            • <strong>WLC Camp</strong> — between Fields 2 and 7<br>
+            • <strong>Athletic Trainers</strong> — 2 locations on site<br>
+            • <strong>Vendors</strong> — strip adjacent to parking lot<br>
+            • <strong>Food Trucks</strong> — upper parking lot entrance<br>
+            • <strong>Playground</strong> — on site for younger siblings
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: RULES
+═══════════════════════════════════════════════ -->
+<div id="tab-rules" class="tab-panel">
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">⚽</span><h2>10U Game Format</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Field size:</strong> Short-sided — not a full lacrosse field</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Players:</strong> 7 v 7 on the field at all times</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Games guaranteed:</strong> Minimum 4 games per team (3 pool play + 1 bracket)</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Pool play:</strong> 3 round-robin games within Duke Division. Standings determine bracket seeding.</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Bracket:</strong> 1:50 PM placement games → 2:40 PM championship round. All 6 finishing positions have a game.</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Championship:</strong> Duke 1st Place vs Notre Dame 1st Place — 2:40 PM, Field #5</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Tournament type:</strong> Recreational — not designed for club or travel teams</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Full rules:</strong> <a href="https://townshiplacrosse.com/clash-for-the-cup-rules/" style="color:var(--info-text);">townshiplacrosse.com/clash-for-the-cup-rules</a></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">🏅</span><h2>Awards & Conduct</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot" style="background:var(--gold);"></div><div class="rtext"><strong>1st Place:</strong> The Bartges Cup — perpetual trophy with team name engraved on the base</div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--gold);"></div><div class="rtext"><strong>Champions:</strong> Medals awarded to all Clash Champions</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Officials:</strong> Reserve the right to eject players, coaches, or spectators from the game and property for conduct violations</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Spirit of play:</strong> This is a recreational tournament — focus on fun, development, and sportsmanship</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">🧢</span><h2>Equipment Requirements</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot"></div><div class="rtext"><strong>Full lacrosse equipment required</strong> for all players</div></div>
+        <div class="rule-item"><div class="rdot" style="background:var(--red);"></div><div class="rtext"><strong>Not provided by host:</strong> Stick, mouth guard, athletic cup</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Equipment may be borrowed from your club — confirm with your coach before game day</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="ch-icon">📝</span><h2>Waiver & Admin</h2></div>
+      <div class="card-body">
+        <div class="alert alert-warn" style="margin-bottom:10px;">
+          <span class="alert-icon">⚠️</span>
+          <p><strong>Waiver required for every player.</strong> No waiver = no play.</p>
+        </div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Complete online: <a href="https://townshiplacrosse.com/2025-clash-for-the-cup-waiver/" style="color:var(--info-text);"><strong>townshiplacrosse.com/2025-clash-for-the-cup-waiver</strong></a></div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Tournament host: Manheim Township Boys Youth Lacrosse Association</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Questions: <a href="mailto:MTBYLA@townshiplacrosse.com" style="color:var(--info-text);">MTBYLA@townshiplacrosse.com</a></div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Live updates: <strong>@manheimtownshipyouthlax</strong> on Instagram · <strong>SportsEngine app</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES COMPARISON CHART -->
+  <div class="card">
+    <div class="card-head"><span class="ch-icon">⚖️</span><h2>Rules Comparison — Wilson Spring Showdown vs Clash for the Cup (10U)</h2></div>
+    <div class="card-body" style="padding:0;">
+
+      <div style="padding:12px 16px 8px;background:var(--warn-bg);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;"><div style="width:12px;height:12px;background:#eaf4ea;border:1.5px solid #1a6b1a;border-radius:3px;"></div>Same / Compatible</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;"><div style="width:12px;height:12px;background:#faeaea;border:1.5px solid #c82020;border-radius:3px;"></div>Different — Pay Attention</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;"><div style="width:12px;height:12px;background:#fff8e0;border:1.5px solid #c0a020;border-radius:3px;"></div>Nuance / Coach Awareness</div>
+        <div style="margin-left:auto;font-size:11px;color:var(--muted);">Based on full published rules for both tournaments</div>
+      </div>
+
+      <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px;">
+        <thead>
+          <tr style="background:var(--navy);">
+            <th style="padding:10px 14px;text-align:left;color:#a8bfd4;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:15%;">Rule Area</th>
+            <th style="padding:10px 14px;text-align:left;color:#e8c847;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:30%;">Wilson Spring Showdown</th>
+            <th style="padding:10px 14px;text-align:left;color:#7ec8f0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:30%;">Clash for the Cup</th>
+            <th style="padding:10px 14px;text-align:left;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;width:25%;">Notes for Coaches</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- FIELD SIZE -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Field Size</td>
+            <td style="padding:10px 14px;vertical-align:top;">L: 60–80 yds · W: 35–40 yds · Sub box 5 yds either side of midline</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>~70 yds × 40 yds</strong> · Full-size crease · Small-sided field</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ VERY SIMILAR</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Clash field is within the Wilson range. Full-size crease at Clash vs. Wilson — coaches be aware of crease positioning.</span></td>
+          </tr>
+
+          <!-- PLAYERS / FORMAT -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Players / Format</td>
+            <td style="padding:10px 14px;vertical-align:top;">8v8 incl. goalie · 2 Attack, 3 Mid, 2 Defense, 1 Goalie</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>8v8 incl. goalie</strong> · 2 Attack, 3 Mid, 2 Defense, 1 Goalie · Offsides: 2 field players + goalie in defensive end; 2 field players in offensive end</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Identical format. Offsides rule explicitly stated at Clash — enforce 2-in/2-out positioning.</span></td>
+          </tr>
+
+          <!-- GAME LENGTH -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Game Length</td>
+            <td style="padding:10px 14px;vertical-align:top;">2 × 20-min running clock halves · 2-min halftime · 1 × 30-sec timeout per half · No timeout in final 2 min</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>2 × 20-min running clock halves</strong> · 3-min halftime · 7-min break between games · 1 × 30-sec timeout per game · Clock does NOT stop on timeout · No timeout in final 2 min</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Wilson: 1 timeout per <em>half</em>. Clash: 1 timeout per <em>game</em>. Use your timeout wisely — you only get one all game.</span></td>
+          </tr>
+
+          <!-- GAME CLOCK -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Game Clock</td>
+            <td style="padding:10px 14px;vertical-align:top;">Running clock · Kept on field</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>Running clock · Kept centrally at HQ</strong> · Continues for penalties · Exception: Championship game stops for injuries only</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Both running clock. Note: Clash clock is kept at HQ centrally — players/coaches cannot see a sideline clock. Trust the officials.</span></td>
+          </tr>
+
+          <!-- FORFEITS -->
+          <tr style="background:#faeaea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Forfeits</td>
+            <td style="padding:10px 14px;vertical-align:top;">Not explicitly stated</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>Automatic forfeit</strong> if team is late to the field. Must be ready to take the field upon conclusion of prior game. Clear field quickly after each game (take all trash/equipment).</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#faeaea;color:#8a1a1a;border:1px solid #e09090;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NEW RULE</span><br><span style="color:#8a1a1a;font-size:11px;margin-top:4px;display:block;">Be at your field and ready BEFORE the prior game ends. Late = forfeit. No exceptions stated.</span></td>
+          </tr>
+
+          <!-- FACEOFFS -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Face-Offs</td>
+            <td style="padding:10px 14px;vertical-align:top;">Standing neutral grip · Face-off player must play ball first · Wings cannot interfere · <strong>1-pass minimum required after faceoff</strong> (Sit-1) — failure = turnover</td>
+            <td style="padding:10px 14px;vertical-align:top;">Standing neutral grip (NFHS) · 3 Midfielders: one at center X, two within 5 yds of midline on sidelines · Defenders &amp; Attackers behind GLE · Goalie in crease · <strong>No minimum pass requirement</strong></td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#faeaea;color:#8a1a1a;border:1px solid #e09090;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ DIFFERENT</span><br><span style="color:#8a1a1a;font-size:11px;margin-top:4px;display:block;">Wilson required a pass after faceoff — Clash does NOT. Players can shoot or drive directly. Adjust faceoff strategy accordingly.</span></td>
+          </tr>
+
+          <!-- MERCY RULE -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Mercy Rule</td>
+            <td style="padding:10px 14px;vertical-align:top;">Trailing by 6+ goals → trailing team receives ball at center X after each goal (automatic, no face-off)</td>
+            <td style="padding:10px 14px;vertical-align:top;">Trailing by <strong>6+ goals in 2nd half</strong> → trailing team may <em>elect</em> to take ball at midfield instead of face-off · Normal face-off always starts the 2nd half</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Same 6-goal threshold. But Clash: 2nd half only + trailing team's choice. Wilson: automatic any time. Know the difference when up big.</span></td>
+          </tr>
+
+          <!-- STICK CHECKS -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Stick Checks</td>
+            <td style="padding:10px 14px;vertical-align:top;">Normal NFHS rules · No one-handed checks · No baseball swings · Contact to stick/gloves only · Downward checks above both shoulders · Trail check = stick-to-stick only</td>
+            <td style="padding:10px 14px;vertical-align:top;">Normal NFHS rules · No one-handed checks (automatic slash at 10U) · Coach-requested stick checks: <strong>first half only</strong> · Officials can do full or partial (pocket depth) checks any time</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">If you want to request a stick check on an opponent, do it in the 1st half. You lose that option in the 2nd half at Clash.</span></td>
+          </tr>
+
+          <!-- BODY CONTACT / CHECKING -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Body Contact</td>
+            <td style="padding:10px 14px;vertical-align:top;">No take-out checks · No contact &gt;3 yds from ball · No body checking · Legal: holds, pushes, boxing out, riding, incidental</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>No body checking</strong> at 10U · No take-out checks · No checks of defenseless players · No checks from run &gt;3 strides · Contact 3 yds max (not 5) · Legal: holds, pushes, boxing out, riding, incidental · <em>Safety-first philosophy explicitly stated</em></td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Clash explicitly states safety calls are made more leniently elsewhere — don't question them. Coach players accordingly.</span></td>
+          </tr>
+
+          <!-- PENALTIES / FAST BREAK -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Penalties &amp; Fast Break</td>
+            <td style="padding:10px 14px;vertical-align:top;">Personal foul → player sits 1 min, fast break from center X · Defenders in "I" formation within 5 yds of crease · Offense sets up at center X · 1-pass required</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>Personal fouls only</strong> → fast break from center X · Fouler substituted off for 1 min (no man-down) · Offense: middie at center X with ball, middie on sideline, attackers behind GLE · Defense: middie 5 yds behind center X, middie on sideline, defenders within 5 yds of crease · <strong>No minimum pass requirement</strong> · Technical fouls: NOT full time</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Setup is very similar but Clash has <em>no pass requirement</em> after penalty restart. Offense can shoot immediately. Technical fouls do not result in full penalty time at Clash.</span></td>
+          </tr>
+
+          <!-- FOUL OUTS / EJECTIONS -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Foul Outs &amp; Ejections</td>
+            <td style="padding:10px 14px;vertical-align:top;">3 personal fouls OR 5 personal foul minutes = foul out</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>3 personal fouls OR 5 minutes assessed = foul out</strong> · Ejection from one game = sit out next game · Tournament Director can extend ejection to full tournament if player safety involved · Fighting = immediate ejection from game AND tournament</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME THRESHOLD</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Ejection consequences are stricter at Clash — sitting out next game is automatic. Track every player's foul count all day.</span></td>
+          </tr>
+
+          <!-- FLAG DOWN -->
+          <tr style="background:#faeaea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Flag Down (Slow Whistle)</td>
+            <td style="padding:10px 14px;vertical-align:top;">Play continues until: goal, OOB, offensive foul, defense gains possession, injury, end of quarter, 2nd defensive foul · Bounce shots: play stops when ball hits ground</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>10U/12U:</strong> Flag down play ends when ball hits the ground, offended team scores, or game period ends</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Both stop on ball hitting the ground. Keep shooting/playing through flags until the ball drops or you score.</span></td>
+          </tr>
+
+          <!-- SUBS -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Substitutions</td>
+            <td style="padding:10px 14px;vertical-align:top;">Sub box on sidelines · 5 yds either side of midline</td>
+            <td style="padding:10px 14px;vertical-align:top;">Dead ball: sidelines only (not end lines) · All other subs: <strong>on-the-fly through sub box</strong> · Officials monitor player count</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Clash explicitly prohibits dead-ball subs from end lines. Sub box only. Officials will be watching player counts closely.</span></td>
+          </tr>
+
+          <!-- ADVANCING / STALLING -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Advancing Ball</td>
+            <td style="padding:10px 14px;vertical-align:top;">No counts · No over &amp; back · No stalling · No goalie 4-sec count</td>
+            <td style="padding:10px 14px;vertical-align:top;">Advancing ball count <strong>waived for 10U and 8U</strong> · Over &amp; Back waived for 10U · No stalling enforced</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SAME</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">No count, no over-and-back at 10U at either tournament. No adjustment needed.</span></td>
+          </tr>
+
+          <!-- EQUIPMENT -->
+          <tr style="background:#fff8e0;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Equipment</td>
+            <td style="padding:10px 14px;vertical-align:top;">No tinted visors (Wyomissing had approved waiver) · Cross: FP 37–42", LP max 3 at 47–54", G 40–54" · Goalie: NOCSAE chest, throat guard</td>
+            <td style="padding:10px 14px;vertical-align:top;">Long poles: <strong>max 3, not to exceed 47"–54"</strong> · No Hectors/Shot Blockers for goalies · Full equipment required · Stick/mouthguard/cup not provided</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#fff8e0;color:#7a5000;border:1px solid #e8c847;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NUANCE</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Clash rules are <strong>silent on visors</strong> — standard USA Lacrosse rules apply (clear OK; tinted require medical exception). Bring WY's documentation to check-in to be safe. Goalie shot blockers/Hectors are banned at Clash.</span></td>
+          </tr>
+
+          <!-- TIES / OT -->
+          <tr style="background:#faeaea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Ties / Overtime</td>
+            <td style="padding:10px 14px;vertical-align:top;">Not explicitly stated for pool play</td>
+            <td style="padding:10px 14px;vertical-align:top;"><strong>Pool ties:</strong> record → H2H → goals allowed → H2H goal differential · <strong>Championship ties:</strong> 4-min sudden victory OT (×2) → Braveheart (1v1 player vs goalie) until winner decided</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#faeaea;color:#8a1a1a;border:1px solid #e09090;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">⚠ NEW INFO</span><br><span style="color:#7a5000;font-size:11px;margin-top:4px;display:block;">Braveheart format is exciting but unfamiliar — prep your best 1v1 players mentally. Championship OT is sudden victory, so the first score wins.</span></td>
+          </tr>
+
+          <!-- BEHAVIOR -->
+          <tr style="background:#eaf4ea;border-bottom:1px solid var(--border);">
+            <td style="padding:10px 14px;font-weight:700;color:var(--navy);vertical-align:top;">Behavior / Conduct</td>
+            <td style="padding:10px 14px;vertical-align:top;">Officials/staff can eject for conduct violations</td>
+            <td style="padding:10px 14px;vertical-align:top;">Fighting = immediate ejection from game <em>and</em> tournament · Taunting, profanity, disrespect to players/coaches/spectators/officials not tolerated · Tournament Director has full disciplinary authority including property removal</td>
+            <td style="padding:10px 14px;vertical-align:top;"><span style="background:#eaf4ea;color:#1a5a1a;border:1px solid #80c080;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:700;">✓ SIMILAR</span><br><span style="color:#1a5a1a;font-size:11px;margin-top:4px;display:block;">Clash explicitly calls out spectators too — remind parents about sideline conduct. Tournament Director authority extends to all parties.</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+      </div>
+
+      <!-- BOTTOM SUMMARY -->
+      <div style="padding:14px 16px;background:#f8f6f1;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div style="background:#faeaea;border-radius:8px;padding:10px 12px;border:1px solid #e09090;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:#8a1a1a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">⚠ Key Differences / Watch Outs</div>
+          <div style="font-size:12px;color:#8a1a1a;line-height:1.8;">• <strong>No pass required</strong> after faceoff or penalty restart (Wilson had Sit-1 rule)<br>• <strong>Only 1 timeout per game</strong> (not per half)<br>• <strong>Automatic forfeit</strong> if late to field<br>• <strong>Visor waiver</strong> does not transfer — confirm<br>• <strong>No Hectors/shot blockers</strong> for goalie<br>• Stick check requests: <strong>1st half only</strong></div>
+        </div>
+        <div style="background:#fff8e0;border-radius:8px;padding:10px 12px;border:1px solid #e8c847;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:#7a5000;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">⚡ Nuances to Know</div>
+          <div style="font-size:12px;color:#7a5000;line-height:1.8;">• Mercy rule: Clash = 2nd half only, trailing team's choice<br>• Technical fouls: no full penalty time at Clash<br>• Dead-ball subs: sidelines only (not end lines)<br>• Championship OT: sudden victory → Braveheart<br>• Clock kept at HQ centrally, not on field<br>• Ejection = automatic next-game suspension</div>
+        </div>
+        <div style="background:#eaf4ea;border-radius:8px;padding:10px 12px;border:1px solid #80c080;">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:#1a5a1a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">✓ Same as Wilson</div>
+          <div style="font-size:12px;color:#1a5a1a;line-height:1.8;">• 8v8 incl. goalie format<br>• 2×20 min running clock halves<br>• No body checking at 10U<br>• No one-handed checks (auto slash)<br>• No advancing ball count / no over-and-back<br>• 3 personals or 5 min = foul out<br>• Flag down stops on ball hitting ground</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: WLC NOTES
+═══════════════════════════════════════════════ -->
+<div id="tab-wlc" class="tab-panel">
+
+  <!-- HEADER BANNER -->
+  <div style="background:linear-gradient(135deg,#1a5c1a 0%,#2d8a2d 100%);border-radius:10px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px;">
+    <div style="width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;color:#1a5c1a;flex-shrink:0;">WLC</div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:#fff;line-height:1.1;">Wyomissing Lacrosse Club</div>
+      <div style="font-size:12px;color:#a8e0a8;margin-top:3px;">Notes from Coach Justin · Clash for the Cup 2026</div>
+    </div>
+  </div>
+
+  <!-- ARRIVAL & LOGISTICS -->
+  <div class="grid2" style="margin-bottom:14px;">
+    <div class="card">
+      <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">⏰</span><h2>Arrival Times</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext"><strong>Coaches</strong> — arrive <strong>7:00–7:30 AM</strong> to set up camp</div></div>
+        <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext"><strong>3/4 players</strong> — arrive by <strong>8:00 AM sharp</strong></div></div>
+        <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext"><strong>5/6 players</strong> — arrive by <strong>8:45 AM sharp</strong></div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Expect <strong>1 bracket game</strong> after pool play — time TBD (either 1:50 PM or 2:40 PM depending on pool finish)</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">⛺</span><h2>Camp Setup</h2></div>
+      <div class="card-body">
+        <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext">WLC sets up camp <strong>between Fields 2 and 7</strong> — same spot as last year</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Two <strong>SignUpGenius</strong> links for tents, tables, snacks, drinks, etc. — coming via TeamSnap Messenger</div></div>
+        <div class="rule-item"><div class="rdot"></div><div class="rtext">Schedule posted in <strong>TeamSnap</strong> — also available on the <strong>SE Tourney app</strong></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">🔗</span><h2>Important Links</h2></div>
+    <div class="card-body">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="https://townshiplacrosse.com/2025-clash-for-the-cup-waiver/" target="_blank"
+           style="display:inline-flex;align-items:center;gap:6px;background:#faeaea;border:1.5px solid #c82020;border-radius:8px;padding:10px 14px;text-decoration:none;flex:1;min-width:160px;">
+          <span style="font-size:20px;">📝</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#c82020;">PLAYER WAIVER</div>
+            <div style="font-size:10px;color:#8a1a1a;">Required for every player</div>
+          </div>
+        </a>
+        <a href="https://docs.google.com/document/d/1jJojTC5M3wB-oksJCk834Rsm8Y-6B1jfCURqaWjCUsg/edit?tab=t.0" target="_blank"
+           style="display:inline-flex;align-items:center;gap:6px;background:var(--info-bg);border:1.5px solid #1a4fa8;border-radius:8px;padding:10px 14px;text-decoration:none;flex:1;min-width:160px;">
+          <span style="font-size:20px;">📋</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#1a4fa8;">CLASH RULES</div>
+            <div style="font-size:10px;color:#1a4fa8;">Share with coaches, players &amp; parents</div>
+          </div>
+        </a>
+        <a href="https://thisthatanddesigns.com/collections/clash-for-the-cup" target="_blank"
+           style="display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);border:1.5px solid var(--gold-dark);border-radius:8px;padding:10px 14px;text-decoration:none;flex:1;min-width:160px;">
+          <span style="font-size:20px;">👕</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--gold-dark);">CLASH T-SHIRT</div>
+            <div style="font-size:10px;color:var(--warn-text);">Pre-order · This &amp; That Designs</div>
+          </div>
+        </a>
+        <a href="https://townshiplacrosse.com/clash/" target="_blank"
+           style="display:inline-flex;align-items:center;gap:6px;background:#f4f1eb;border:1.5px solid var(--border);border-radius:8px;padding:10px 14px;text-decoration:none;flex:1;min-width:160px;">
+          <span style="font-size:20px;">🏆</span>
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--navy);">TOURNAMENT SITE</div>
+            <div style="font-size:10px;color:var(--muted);">townshiplacrosse.com/clash</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAM EXPECTATIONS -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">🟢</span><h2>Program Expectations — from Coach Justin</h2></div>
+    <div class="card-body">
+      <div style="background:#eaf4ea;border-left:4px solid #1a5c1a;border-radius:0 8px 8px 0;padding:14px 16px;margin-bottom:12px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#1a5c1a;margin-bottom:8px;">LETS HAVE ANOTHER GREAT WEEKEND!</div>
+        <div style="font-size:13px;color:#1a3a1a;line-height:1.7;">
+          During tournament season, we are playing to win.<br>
+          We don't care who is in our pool — we show up ready to compete and battle.<br>
+          At the same time, this is still youth lacrosse, and <strong>how we carry ourselves matters.</strong><br>
+          Please help set the tone on the sidelines. We represent <strong>Wyomissing Lacrosse Club</strong> every time we step on the field — and that includes players, coaches, and families.
+        </div>
+      </div>
+      <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext">Congratulations to our <strong>3/4 (1st place) and 5/6 (2nd place A division)</strong> teams on a great Wilson Tournament!</div></div>
+      <div class="rule-item"><div class="rdot" style="background:#1a5c1a;"></div><div class="rtext">We will play <strong>1 bracket game</strong> after pool play — time is TBD (1:50 PM or 2:40 PM depending on pool finish)</div></div>
+      <div class="rule-item"><div class="rdot"></div><div class="rtext">Questions? Reach out to Justin directly via TeamSnap</div></div>
+    </div>
+  </div>
+
+  <!-- WEATHER / INCLEMENT WEATHER NOTE -->
+  <div class="card">
+    <div class="card-head" style="background:#1a5c1a;"><span class="ch-icon">🌧️</span><h2>Inclement Weather Policy</h2></div>
+    <div class="card-body">
+      <div class="rule-item"><div class="rdot" style="background:var(--gold-dark);"></div><div class="rtext">Some games are on grass. If there is <strong>heavy rain</strong>, the Township Parks &amp; Rec Department reserves the right to cancel games on grass.</div></div>
+      <div class="rule-item"><div class="rdot" style="background:var(--gold-dark);"></div><div class="rtext">If cancelled, games may be <strong>shortened and/or relocated</strong> to other fields.</div></div>
+      <div class="rule-item"><div class="rdot"></div><div class="rtext">This will be communicated as soon as MTBYLA/WLC is aware — watch TeamSnap and Instagram for updates.</div></div>
+      <div class="rule-item"><div class="rdot"></div><div class="rtext">Check the <strong>⛅ Weather tab</strong> for the latest Saturday forecast.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB: WEATHER
+═══════════════════════════════════════════════ -->
+<div id="tab-weather" class="tab-panel">
+
+  <!-- CURRENT CONDITIONS BANNER -->
+  <div id="wx-current" style="background:var(--navy);border-radius:10px;padding:20px;margin-bottom:14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+    <div style="font-size:56px;line-height:1;" id="wx-icon">⏳</div>
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:#a8bfd4;text-transform:uppercase;letter-spacing:.8px;">Game Day Forecast · Saturday May 16</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:#fff;line-height:1.1;" id="wx-temp">--°F</div>
+      <div style="font-size:13px;color:#a8bfd4;margin-top:4px;" id="wx-desc">Loading forecast...</div>
+      <div style="font-size:12px;color:#a8bfd4;margin-top:2px;" id="wx-range">High: --  Low: --</div>
+    </div>
+    <div style="margin-left:auto;display:flex;flex-direction:column;gap:8px;min-width:140px;">
+      <div style="display:flex;gap:8px;">
+        <div style="background:#1a3d6a;border-radius:8px;padding:8px 12px;flex:1;text-align:center;">
+          <div style="font-size:18px;" id="wx-wind-icon">💨</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#fff;" id="wx-wind">--</div>
+          <div style="font-size:10px;color:#a8bfd4;">Wind mph</div>
+        </div>
+        <div style="background:#1a3d6a;border-radius:8px;padding:8px 12px;flex:1;text-align:center;">
+          <div style="font-size:18px;">💧</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#fff;" id="wx-precip">--%</div>
+          <div style="font-size:10px;color:#a8bfd4;">Rain chance</div>
+        </div>
+        <div style="background:#1a3d6a;border-radius:8px;padding:8px 12px;flex:1;text-align:center;">
+          <div style="font-size:18px;">☁️</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:#fff;" id="wx-humid">--%</div>
+          <div style="font-size:10px;color:#a8bfd4;">Humidity</div>
+        </div>
+      </div>
+      <div style="background:#1a3d6a;border-radius:8px;padding:6px 12px;text-align:center;">
+        <div style="font-size:11px;color:#a8bfd4;" id="wx-updated">Last updated: --</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME-TIME ALERT -->
+  <div id="wx-alert" style="display:none;" class="alert alert-warn">
+    <span class="alert-icon">⚠️</span>
+    <p id="wx-alert-txt"></p>
+  </div>
+
+  <!-- HOURLY FORECAST -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head">
+      <span class="ch-icon">🕐</span>
+      <h2>Hourly Forecast — Saturday May 16</h2>
+      <button onclick="loadWeather()" style="margin-left:auto;background:var(--gold);color:var(--navy);border:none;border-radius:6px;padding:4px 12px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;cursor:pointer;min-height:30px;-webkit-tap-highlight-color:transparent;">↻ Refresh</button>
+    </div>
+    <div class="card-body" style="padding:10px;">
+      <div id="wx-hourly" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;">
+        <div style="text-align:center;padding:12px 6px;color:var(--muted);font-size:12px;grid-column:1/-1;">Loading hourly forecast...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME WINDOWS -->
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head"><span class="ch-icon">⚡</span><h2>Weather at Game Times</h2></div>
+    <div class="card-body" style="padding:10px;">
+      <div id="wx-games" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
+        <div style="color:var(--muted);font-size:12px;">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORECAST SOURCE -->
+  <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:8px;">
+    Forecast data from <a href="https://open-meteo.com" style="color:var(--info-text);">Open-Meteo</a> · Venue: 2883 Weaver Rd, Lancaster PA (40.0379°N, 76.2621°W) · Auto-refreshes on page load
+  </div>
+
+</div>
+
+<script>
+// ── TAB SWITCHING ──
+function showTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── COUNTDOWN ──
+function updateCountdown() {
+  const target = new Date('2026-05-16T08:50:00');
+  const now = new Date();
+  const diff = target - now;
+  const el = document.getElementById('live-label');
+
+  if (diff <= 0) {
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(id => { const e = document.getElementById(id); if(e) e.textContent = '0'; });
+    if (el) el.textContent = 'GAME DAY 🎉';
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = String(v).padStart(2,'0'); };
+  set('cd-d', d); set('cd-h', h); set('cd-m', m); set('cd-s', s);
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ── GAME STATE ──
+// Pool games: [wyScore, oppScore, wyIsTeamA]
+const poolGames = {
+  1: { wyA: true,  oppName: 'Upper Merion LC', scores: [null, null] },
+  2: { wyA: false, oppName: 'Cumberland Valley', scores: [null, null] },
+  3: { wyA: false, oppName: 'Shamrocks Lacrosse', scores: [null, null] }
+};
+
+function getWyScore(g) {
+  const s = poolGames[g].scores;
+  return poolGames[g].wyA ? s[0] : s[1];
+}
+function getOppScore(g) {
+  const s = poolGames[g].scores;
+  return poolGames[g].wyA ? s[1] : s[0];
+}
+
+function updateGame(n) {
+  const ia = document.getElementById('in-' + n + 'a').value;
+  const ib = document.getElementById('in-' + n + 'b').value;
+  if (ia === '' || ib === '' || ia === null || ib === null) return;
+  const a = parseInt(ia), b = parseInt(ib);
+  poolGames[n].scores = [a, b];
+
+  const sa = document.getElementById('score-' + n + 'a');
+  const sb = document.getElementById('score-' + n + 'b');
+  sa.classList.remove('empty','winner','loser');
+  sb.classList.remove('empty','winner','loser');
+  sa.textContent = a;
+  sb.textContent = b;
+  if (a > b) { sa.classList.add('winner'); sb.classList.add('loser'); }
+  else if (b > a) { sb.classList.add('winner'); sa.classList.add('loser'); }
+
+  const gs = document.getElementById('gs-' + n);
+  gs.textContent = 'Final';
+  gs.className = 'game-status status-final';
+
+  updateRecord();
+}
+
+function resetGame(n) {
+  poolGames[n].scores = [null, null];
+  ['a','b'].forEach(x => {
+    const s = document.getElementById('score-' + n + x);
+    s.textContent = '—'; s.className = 'score-cell empty';
+    document.getElementById('in-' + n + x).value = '';
+  });
+  const gs = document.getElementById('gs-' + n);
+  gs.textContent = 'Upcoming'; gs.className = 'game-status status-upcoming';
+  updateRecord();
+}
+
+function updateRecord() {
+  let w=0,l=0,gf=0,ga=0;
+  for (let n=1;n<=3;n++) {
+    const g = poolGames[n];
+    if (g.scores[0] === null) continue;
+    const wy = g.wyA ? g.scores[0] : g.scores[1];
+    const opp = g.wyA ? g.scores[1] : g.scores[0];
+    gf += wy; ga += opp;
+    if (wy > opp) w++; else if (opp > wy) l++;
+  }
+  document.getElementById('rec-w').textContent = w;
+  document.getElementById('rec-l').textContent = l;
+  document.getElementById('rec-gf').textContent = gf;
+  document.getElementById('rec-ga').textContent = ga;
+
+  // Update standings tab
+  document.getElementById('st-w').textContent = w;
+  document.getElementById('st-l').textContent = l;
+  document.getElementById('st-gd').textContent = gf - ga;
+  document.getElementById('st-ga').textContent = ga;
+  document.getElementById('st-gs').textContent = gf;
+
+  // Projection
+  const played = [1,2,3].filter(n => poolGames[n].scores[0] !== null).length;
+  const proj = document.getElementById('rec-projection');
+  if (played === 0) {
+    proj.textContent = 'Enter game scores above to see bracket projection';
+    proj.style.color = '';
+    return;
+  }
+  const gamesLeft = 3 - played;
+  let msg = '';
+  if (w === 3) { msg = '🏆 3-0 — Duke Division leaders! On track for Championship game at 2:40 PM, Field #5'; proj.style.color='#1a6b1a'; }
+  else if (w === 2 && played === 3) { msg = '✅ 2-1 — Likely 2nd place. Bracket game 2:40 PM, Field #6'; proj.style.color='#1a4fa8'; }
+  else if (w === 2) { msg = '✅ 2-' + l + ' after ' + played + ' — strong position. Win next game for Duke 1st!'; proj.style.color='#1a4fa8'; }
+  else if (w === 1 && played === 3) { msg = '➡️ 1-2 — Likely 4th–5th place bracket at 1:50 PM'; proj.style.color='#7a5000'; }
+  else if (w === 0 && played === 3) { msg = '⚠️ 0-3 — 6th place bracket at 1:50 PM, Field #7'; proj.style.color='#c02020'; }
+  else { msg = w + '-' + l + ' after ' + played + ' game' + (played>1?'s':'') + '. ' + gamesLeft + ' game' + (gamesLeft>1?'s':'') + ' remaining.'; proj.style.color=''; }
+  proj.textContent = msg;
+}
+
+// ── BRACKET GAMES ──
+const bracketGames = {};
+['b1','b2','b3','b4','b5','b6'].forEach(id => {
+  bracketGames[id] = [null, null];
+});
+
+function updateBracketGame(id) {
+  const ia = document.getElementById('in-' + id + 'a').value;
+  const ib = document.getElementById('in-' + id + 'b').value;
+  if (ia === '' || ib === '' || ia === null || ib === null) return;
+  const a = parseInt(ia), b = parseInt(ib);
+  bracketGames[id] = [a, b];
+
+  const sa = document.getElementById('score-' + id + 'a');
+  const sb = document.getElementById('score-' + id + 'b');
+  sa.classList.remove('empty','winner','loser');
+  sb.classList.remove('empty','winner','loser');
+  sa.textContent = a; sb.textContent = b;
+  if (a > b) { sa.classList.add('winner'); sb.classList.add('loser'); }
+  else if (b > a) { sb.classList.add('winner'); sa.classList.add('loser'); }
+
+  // If championship game won, celebrate
+  if (id === 'b2') {
+    const winnerEl = a > b ? document.getElementById('bn-b2a') : document.getElementById('bn-b2b');
+    const loserEl  = a > b ? document.getElementById('bn-b2b') : document.getElementById('bn-b2a');
+    if (winnerEl) winnerEl.textContent = '🏆 ' + winnerEl.textContent.replace('🏆 ','') + ' — CHAMPIONS!';
+  }
+
+  const gs = document.getElementById('gs-' + id);
+  gs.textContent = 'Final';
+  gs.className = 'game-status status-final';
+}
+
+function resetBracketGame(id) {
+  bracketGames[id] = [null, null];
+  ['a','b'].forEach(x => {
+    const s = document.getElementById('score-' + id + x);
+    s.textContent = '—'; s.className = 'score-cell empty';
+    document.getElementById('in-' + id + x).value = '';
+  });
+  const gs = document.getElementById('gs-' + id);
+  gs.textContent = 'Upcoming'; gs.className = 'game-status status-upcoming';
+}
+
+// ── WEATHER ──────────────────────────────────────────────
+// MTAC coordinates: 2883 Weaver Rd, Lancaster PA
+const WX_LAT = 40.0379;
+const WX_LON = -76.2621;
+const GAME_DATE = '2026-05-16';
+
+// WMO weather code → emoji + description
+function wxCode(code) {
+  if (code === 0)               return { icon: '☀️',  desc: 'Clear sky' };
+  if (code === 1)               return { icon: '🌤️', desc: 'Mainly clear' };
+  if (code === 2)               return { icon: '⛅',  desc: 'Partly cloudy' };
+  if (code === 3)               return { icon: '☁️',  desc: 'Overcast' };
+  if ([45,48].includes(code))   return { icon: '🌫️', desc: 'Foggy' };
+  if ([51,53,55].includes(code))return { icon: '🌦️', desc: 'Drizzle' };
+  if ([61,63,65].includes(code))return { icon: '🌧️', desc: 'Rain' };
+  if ([71,73,75].includes(code))return { icon: '❄️',  desc: 'Snow' };
+  if ([80,81,82].includes(code))return { icon: '🌦️', desc: 'Rain showers' };
+  if ([95,96,99].includes(code))return { icon: '⛈️',  desc: 'Thunderstorm' };
+  return { icon: '🌡️', desc: 'Mixed conditions' };
+}
+
+function fmtTime(isoStr) {
+  const d = new Date(isoStr);
+  let h = d.getHours();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return h + ' ' + ampm;
+}
+
+function tempColor(f) {
+  if (f >= 90) return '#c82020';
+  if (f >= 80) return '#c05000';
+  if (f >= 70) return '#1a6b1a';
+  if (f >= 60) return '#1a4fa8';
+  return '#7a3db8';
+}
+
+function rainColor(pct) {
+  if (pct >= 70) return '#c82020';
+  if (pct >= 40) return '#c05000';
+  return '#1a6b1a';
+}
+
+// Game windows we care about (local time)
+const GAME_WINDOWS = [
+  { label: 'Game 1',   time: '8:50 AM',  hour: 8,  opponent: 'vs Upper Merion LC', field: 'Field #6' },
+  { label: 'Game 2',   time: '10:30 AM', hour: 10, opponent: 'vs Cumberland Valley', field: 'Field #7' },
+  { label: 'Game 3',   time: '12:10 PM', hour: 12, opponent: 'vs Shamrocks Lacrosse', field: 'Field #5' },
+  { label: 'Bracket',  time: '1:50 PM',  hour: 13, opponent: 'Bracket Game', field: 'TBD' },
+  { label: 'Champ',    time: '2:40 PM',  hour: 14, opponent: 'Championship', field: 'Field #5' },
+];
+
+let wxLoaded = false;
+
+async function loadWeather() {
+  const updEl = document.getElementById('wx-updated');
+  if (updEl) updEl.textContent = 'Refreshing...';
+
+  // wttr.in supports CORS from any origin including file:// — no API key needed
+  // Using Lancaster PA coordinates
+  const url = 'https://wttr.in/Lancaster,PA?format=j1';
+
+  try {
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error('API error ' + res.status);
+    const data = await res.json();
+    renderWeather(data);
+    wxLoaded = true;
+    if (updEl) updEl.textContent = 'Last updated: ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  } catch(e) {
+    // Fallback: try Open-Meteo directly (works when served from http/https)
+    const url2 = `https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}` +
+      `&hourly=temperature_2m,apparent_temperature,precipitation_probability,weathercode,windspeed_10m,relativehumidity_2m` +
+      `&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_probability_max` +
+      `&temperature_unit=fahrenheit&windspeed_unit=mph&timezone=America%2FNew_York` +
+      `&start_date=${GAME_DATE}&end_date=${GAME_DATE}`;
+    try {
+      const res2 = await fetch(url2);
+      if (!res2.ok) throw new Error('fallback failed');
+      const data2 = await res2.json();
+      renderWeatherOpenMeteo(data2);
+      wxLoaded = true;
+      if (updEl) updEl.textContent = 'Last updated: ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    } catch(e2) {
+      showWxError();
+      if (updEl) updEl.textContent = 'Update failed — tap Refresh to retry';
+    }
+  }
+}
+
+function showWxError() {
+  document.getElementById('wx-icon').textContent = '📡';
+  document.getElementById('wx-temp').textContent = '--°F';
+  document.getElementById('wx-desc').textContent = 'Could not load forecast. Tap ↻ Refresh, or check weather at weather.com for Lancaster PA.';
+  document.getElementById('wx-range').textContent = 'Make sure you have an internet connection';
+  document.getElementById('wx-hourly').innerHTML = '<div style="text-align:center;padding:20px;color:var(--muted);font-size:13px;">Forecast unavailable — internet connection required.<br><br><a href="https://forecast.weather.gov/MapClick.php?CityName=Lancaster&state=PA&site=CTP&textField1=40.0379&textField2=-76.2621" target="_blank" style="color:#1a4fa8;">View NWS forecast for Lancaster PA ↗</a></div>';
+  document.getElementById('wx-games').innerHTML = '';
+}
+
+// ── RENDER: wttr.in format ──
+function renderWeather(data) {
+  // wttr.in returns weather[] array — find closest date to May 16 2026
+  // In practice this returns 3 days from today, so we use index 0 when it's game week
+  // or show all available and let user see Saturday
+  const days = data.weather || [];
+
+  // Pick the right day — try to match May 16, otherwise use first
+  let day = days[0];
+  for (const d of days) {
+    if (d.date === '2026-05-16') { day = d; break; }
+  }
+  if (!day) { showWxError(); return; }
+
+  const maxT = parseInt(day.maxtempF);
+  const minT = parseInt(day.mintempF);
+  const hourly = day.hourly || [];
+
+  // Get ~10am conditions for summary
+  const midHour = hourly.find(h => h.time === '1000') || hourly[Math.floor(hourly.length/2)] || hourly[0];
+  const desc = midHour?.weatherDesc?.[0]?.value || day.weatherDesc || 'See forecast';
+  const weatherCode = parseInt(midHour?.weatherCode || 113);
+  const wx = wttrCode(weatherCode);
+  const rainPct = Math.max(...hourly.map(h => parseInt(h.chanceofrain || 0)));
+  const windMph = parseInt(midHour?.windspeedMiles || 0);
+  const humidity = parseInt(midHour?.humidity || 0);
+
+  document.getElementById('wx-icon').textContent = wx.icon;
+  document.getElementById('wx-temp').textContent = maxT + '°F';
+  document.getElementById('wx-desc').textContent = desc;
+  document.getElementById('wx-range').textContent = `High: ${maxT}°F  ·  Low: ${minT}°F  ·  Max rain chance: ${rainPct}%`;
+  document.getElementById('wx-wind').textContent = windMph;
+  document.getElementById('wx-precip').textContent = rainPct + '%';
+  document.getElementById('wx-humid').textContent = humidity + '%';
+
+  // Show date label if not game day yet
+  const dateLabel = day.date !== '2026-05-16' ?
+    ` <span style="font-size:10px;color:#e8c847;">(Showing ${day.date} — May 16 forecast available closer to game day)</span>` : '';
+  document.getElementById('wx-range').innerHTML =
+    `High: ${maxT}°F  ·  Low: ${minT}°F  ·  Max rain chance: ${rainPct}%` + dateLabel;
+
+  // Alerts
+  buildAlerts(maxT, minT, rainPct, windMph, hourly.some(h => {
+    const c = parseInt(h.weatherCode);
+    return [389,386,200,201,202,210,211,212].includes(c);
+  }));
+
+  // Hourly cards
+  const hourlyEl = document.getElementById('wx-hourly');
+  hourlyEl.innerHTML = '';
+  hourly.forEach(h => {
+    const hrNum = parseInt(h.time) / 100;
+    if (hrNum < 7 || hrNum > 18) return;
+    const temp = parseInt(h.tempF);
+    const feel = parseInt(h.FeelsLikeF || h.tempF);
+    const rain = parseInt(h.chanceofrain || 0);
+    const wind = parseInt(h.windspeedMiles || 0);
+    const code = parseInt(h.weatherCode);
+    const wx2 = wttrCode(code);
+    const isGame = GAME_WINDOWS.some(g => g.hour === hrNum || g.hour === hrNum - 1);
+    const label = hrNum === 0 ? '12 AM' : hrNum < 12 ? hrNum + ' AM' : hrNum === 12 ? '12 PM' : (hrNum-12) + ' PM';
+
+    const card = document.createElement('div');
+    card.style.cssText = `background:${isGame?'#eef3fa':'var(--card)'};border:1.5px solid ${isGame?'#1a4fa8':'var(--border)'};border-radius:10px;padding:8px 4px;text-align:center;`;
+    card.innerHTML = `
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:${isGame?'#1a4fa8':'var(--muted)'};margin-bottom:3px;">${label}${isGame?'<br>🏒':''}</div>
+      <div style="font-size:24px;line-height:1.2;">${wx2.icon}</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:${tempColor(temp)};margin:2px 0;">${temp}°</div>
+      <div style="font-size:9.5px;color:var(--muted);">Feels ${feel}°</div>
+      <div style="font-size:9.5px;color:${rainColor(rain)};font-weight:600;margin-top:2px;">💧${rain}%</div>
+      <div style="font-size:9.5px;color:var(--muted);">💨${wind}mph</div>
+    `;
+    hourlyEl.appendChild(card);
+  });
+
+  // Game window cards
+  const gamesEl = document.getElementById('wx-games');
+  gamesEl.innerHTML = '';
+  GAME_WINDOWS.forEach(gw => {
+    const hData = hourly.find(h => parseInt(h.time) / 100 === gw.hour)
+                || hourly.find(h => parseInt(h.time) / 100 === gw.hour + 1)
+                || hourly[Math.floor(hourly.length/2)];
+    if (!hData) return;
+    const temp = parseInt(hData.tempF);
+    const feel = parseInt(hData.FeelsLikeF || hData.tempF);
+    const rain = parseInt(hData.chanceofrain || 0);
+    const wind = parseInt(hData.windspeedMiles || 0);
+    const code = parseInt(hData.weatherCode);
+    const wx3 = wttrCode(code);
+    buildGameCard(gamesEl, gw, temp, feel, rain, wind, wx3);
+  });
+}
+
+// ── RENDER: Open-Meteo fallback format ──
+function renderWeatherOpenMeteo(data) {
+  const h = data.hourly;
+  const d = data.daily;
+  const times = h.time;
+  const dayIdxs = times.reduce((acc, t, i) => { if (t.startsWith(GAME_DATE)) acc.push(i); return acc; }, []);
+  if (!dayIdxs.length) { showWxError(); return; }
+
+  const maxT = Math.round(d.temperature_2m_max[0]);
+  const minT = Math.round(d.temperature_2m_min[0]);
+  const dailyRain = d.precipitation_probability_max[0];
+  const wx = wxCode(d.weathercode[0]);
+  const midIdx = dayIdxs[10] || dayIdxs[0];
+
+  document.getElementById('wx-icon').textContent = wx.icon;
+  document.getElementById('wx-temp').textContent = maxT + '°F';
+  document.getElementById('wx-desc').textContent = wx.desc;
+  document.getElementById('wx-range').textContent = `High: ${maxT}°F  ·  Low: ${minT}°F  ·  Max rain chance: ${dailyRain}%`;
+  document.getElementById('wx-wind').textContent = Math.round(h.windspeed_10m[midIdx] || 0);
+  document.getElementById('wx-precip').textContent = dailyRain + '%';
+  document.getElementById('wx-humid').textContent = Math.round(h.relativehumidity_2m[midIdx] || 0) + '%';
+
+  buildAlerts(maxT, minT, dailyRain, Math.max(...dayIdxs.map(i => h.windspeed_10m[i]||0)),
+    dayIdxs.some(i => [95,96,99].includes(h.weathercode[i])));
+
+  const hourlyEl = document.getElementById('wx-hourly');
+  hourlyEl.innerHTML = '';
+  dayIdxs.forEach(i => {
+    const hr = new Date(times[i]).getHours();
+    if (hr < 7 || hr > 18) return;
+    const temp = Math.round(h.temperature_2m[i]);
+    const feel = Math.round(h.apparent_temperature[i]);
+    const rain = h.precipitation_probability[i] || 0;
+    const wind = Math.round(h.windspeed_10m[i] || 0);
+    const wx2 = wxCode(h.weathercode[i]);
+    const isGame = GAME_WINDOWS.some(g => g.hour === hr || g.hour === hr-1);
+    const label = hr < 12 ? hr+' AM' : hr===12 ? '12 PM' : (hr-12)+' PM';
+    const card = document.createElement('div');
+    card.style.cssText = `background:${isGame?'#eef3fa':'var(--card)'};border:1.5px solid ${isGame?'#1a4fa8':'var(--border)'};border-radius:10px;padding:8px 4px;text-align:center;`;
+    card.innerHTML = `<div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:${isGame?'#1a4fa8':'var(--muted)'};margin-bottom:3px;">${label}${isGame?'<br>🏒':''}</div><div style="font-size:24px;line-height:1.2;">${wx2.icon}</div><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:${tempColor(temp)};margin:2px 0;">${temp}°</div><div style="font-size:9.5px;color:var(--muted);">Feels ${feel}°</div><div style="font-size:9.5px;color:${rainColor(rain)};font-weight:600;margin-top:2px;">💧${rain}%</div><div style="font-size:9.5px;color:var(--muted);">💨${wind}mph</div>`;
+    hourlyEl.appendChild(card);
+  });
+
+  const gamesEl = document.getElementById('wx-games');
+  gamesEl.innerHTML = '';
+  GAME_WINDOWS.forEach(gw => {
+    const idx = dayIdxs.find(i => new Date(times[i]).getHours() === gw.hour) || dayIdxs[8];
+    if (!idx) return;
+    const temp = Math.round(h.temperature_2m[idx]);
+    const feel = Math.round(h.apparent_temperature[idx]);
+    const rain = h.precipitation_probability[idx] || 0;
+    const wind = Math.round(h.windspeed_10m[idx] || 0);
+    buildGameCard(gamesEl, gw, temp, feel, rain, wind, wxCode(h.weathercode[idx]));
+  });
+}
+
+function buildGameCard(container, gw, temp, feel, rain, wind, wx) {
+  const rainBg = rain>=60?'#faeaea':rain>=30?'#fff8e0':'#eaf4ea';
+  const rainBd = rain>=60?'#c82020':rain>=30?'#c0a020':'#1a6b1a';
+  const card = document.createElement('div');
+  card.style.cssText = `background:var(--card);border:1.5px solid ${rainBd};border-radius:10px;padding:12px;`;
+  card.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+      <div style="font-size:28px;">${wx.icon}</div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--navy);">${gw.label} · ${gw.time}</div>
+        <div style="font-size:11px;color:var(--muted);">${gw.opponent} · ${gw.field}</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;">
+      <div style="background:#f8f6f1;border-radius:6px;padding:6px 4px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:${tempColor(temp)};">${temp}°F</div>
+        <div style="font-size:9px;color:var(--muted);">Feels ${feel}°</div>
+      </div>
+      <div style="background:${rainBg};border-radius:6px;padding:6px 4px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:${rainColor(rain)};">${rain}%</div>
+        <div style="font-size:9px;color:var(--muted);">Rain chance</div>
+      </div>
+      <div style="background:#f8f6f1;border-radius:6px;padding:6px 4px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy);">${wind}</div>
+        <div style="font-size:9px;color:var(--muted);">mph wind</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center;">${wx.desc}</div>`;
+  container.appendChild(card);
+}
+
+function buildAlerts(maxT, minT, rainPct, peakWind, hasThunder) {
+  const alertEl = document.getElementById('wx-alert');
+  const alertTxt = document.getElementById('wx-alert-txt');
+  const alerts = [];
+  if (rainPct >= 60) alerts.push(`🌧️ ${rainPct}% chance of rain — bring rain gear and have a tent ready.`);
+  if (maxT >= 88) alerts.push(`🌡️ High of ${maxT}°F — keep players hydrated all day.`);
+  if (maxT <= 50) alerts.push(`🧥 High of only ${maxT}°F — dress in layers, bring extra warmth for the bench.`);
+  if (peakWind >= 20) alerts.push(`💨 Wind up to ${Math.round(peakWind)} mph — secure tents and loose equipment.`);
+  if (hasThunder) alerts.push(`⛈️ Thunderstorms possible — know the lightning safety protocol and tournament shelter locations.`);
+  if (alerts.length > 0) {
+    alertEl.style.display = 'flex';
+    alertTxt.innerHTML = '<strong>Game Day Weather Alerts:</strong><br>' + alerts.join('<br>');
+  } else {
+    alertEl.style.display = 'none';
+  }
+}
+
+// wttr.in weather codes → emoji
+function wttrCode(code) {
+  if ([113].includes(code))                          return { icon:'☀️',  desc:'Sunny' };
+  if ([116].includes(code))                          return { icon:'⛅',  desc:'Partly cloudy' };
+  if ([119,122].includes(code))                      return { icon:'☁️',  desc:'Cloudy/Overcast' };
+  if ([143,248,260].includes(code))                  return { icon:'🌫️', desc:'Foggy' };
+  if ([176,293,296,299,302,305,308].includes(code))  return { icon:'🌧️', desc:'Rain' };
+  if ([263,266,281,284,311,314,317,320].includes(code)) return { icon:'🌦️', desc:'Drizzle/Light rain' };
+  if ([179,323,326,329,332,335,338,350,368,371].includes(code)) return { icon:'❄️', desc:'Snow' };
+  if ([386,389,392,395].includes(code))              return { icon:'⛈️',  desc:'Thunderstorm' };
+  if ([200,353,356,359,362,365].includes(code))      return { icon:'🌦️', desc:'Showers' };
+  return { icon:'🌡️', desc:'Mixed conditions' };
+}
+
+// Also keep original wxCode for Open-Meteo fallback
+function wxCode(code) {
+  if (code === 0)               return { icon:'☀️',  desc:'Clear sky' };
+  if (code === 1)               return { icon:'🌤️', desc:'Mainly clear' };
+  if (code === 2)               return { icon:'⛅',  desc:'Partly cloudy' };
+  if (code === 3)               return { icon:'☁️',  desc:'Overcast' };
+  if ([45,48].includes(code))   return { icon:'🌫️', desc:'Foggy' };
+  if ([51,53,55].includes(code))return { icon:'🌦️', desc:'Drizzle' };
+  if ([61,63,65].includes(code))return { icon:'🌧️', desc:'Rain' };
+  if ([71,73,75].includes(code))return { icon:'❄️',  desc:'Snow' };
+  if ([80,81,82].includes(code))return { icon:'🌦️', desc:'Rain showers' };
+  if ([95,96,99].includes(code))return { icon:'⛈️',  desc:'Thunderstorm' };
+  return { icon:'🌡️', desc:'Mixed conditions' };
+}
+
+// Auto-load weather on page open
+window.addEventListener('load', () => { loadWeather(); });
+</script>
+
+</body>
+</html>
